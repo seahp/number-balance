@@ -1,0 +1,3061 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数秤平平 · 天平两端相等 · 加减乘除与小数</title>
+<style>
+:root{
+  --ink:#2b3a48; --ink2:#6c7d8c; --line:#d8e2ea; --line2:#eef4f8;
+  --accent:#2f7fbf; --paper:#fff; --bg:#e9eef3; --pageW:210mm;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Songti SC","STSong","PingFang SC","Microsoft YaHei",serif;
+  padding:0 0 20mm;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+ 
+.toolbar{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line);
+  padding:8px 12px 7px;font-family:system-ui,-apple-system,sans-serif;
+  box-shadow:0 1px 6px rgba(20,40,60,.06)}
+.toprow{display:flex;justify-content:space-between;align-items:baseline;gap:10px 24px;
+  flex-wrap:wrap;max-width:1500px;margin:0 auto}
+.toprow h1{margin:0;font-size:17px;font-weight:800;letter-spacing:.5px}
+.toprow h1 small{font-size:12px;color:var(--ink2);font-weight:400;margin-left:8px}
+.toprow .hint{text-align:right;flex:1 1 200px;font-size:12px;color:var(--ink2);line-height:1.55}
+.toprow .hint b{color:var(--ink)}
+.toprow .langseg{flex:0 0 auto;align-self:center}
+.urow{display:flex;flex-wrap:nowrap;gap:6px;align-items:stretch;
+  margin:5px auto 0;max-width:1500px}
+@media (max-width:1130px){.urow{flex-wrap:wrap}}
+@media (max-width:1330px){html[lang="en"] .urow{flex-wrap:wrap}}
+.fset{border:1px solid var(--line2);border-radius:9px;margin:0;padding:3px 7px 4px;
+  flex:1 1 auto;min-width:0;background:#fff}
+.fset>legend{font-size:12px;color:var(--ink2);padding:0 4px;line-height:1.1}
+.fbody{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;background:#fff;padding:3px 8px;font-size:12px;color:var(--ink2);
+  white-space:nowrap;
+  cursor:pointer;line-height:1.25}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--accent);color:#fff}
+.seg.ms button.on+button.on{border-left:1px solid rgba(255,255,255,.45)}
+.seg.sym button{font-size:16px;font-weight:700;padding:1px 9px;color:var(--ink);
+  font-family:"Times New Roman",Georgia,serif}
+.seg.sym button.on{color:#fff}
+.seg button:disabled{color:#b9c6d2;background:#f7fafc;cursor:not-allowed}
+.seg.mini button{padding:3px 8px;font-size:12px}
+.chk{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--ink);
+  cursor:pointer;user-select:none;white-space:nowrap}
+.chk input{accent-color:var(--accent);width:13px;height:13px;margin:0}
+.chk.off{color:#a9b7c3;cursor:not-allowed}
+.dphint{font-size:11px;color:#b26a00;line-height:1.5;flex-basis:100%;margin-top:3px}
+.tip{font-size:11px;color:var(--ink2);margin-top:4px;line-height:1.5;max-width:464px}
+.tip b{color:var(--ink)}
+.btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px}
+.urow .fset.out{flex:1 1 auto;min-width:0}
+.urow .fset.out .tip{max-width:300px}
+.fset.out>*+*{margin-top:4px}
+.act{display:flex;flex-direction:column;gap:5px;flex:0 0 auto;align-items:stretch;justify-content:center}
+.btn{border:0;border-radius:9px;padding:4px 12px;font-size:12.5px;cursor:pointer;font-weight:600}
+.btn.pri{background:var(--accent);color:#fff}
+.btn.sec{background:#fff;color:var(--accent);border:1px solid var(--accent);padding:2px 9px;font-size:12px}
+input[type=number]{border:1px solid var(--line);border-radius:7px;padding:2px 6px;
+  font:12px system-ui,-apple-system,sans-serif;color:var(--ink);width:84px}
+#inSeed{width:88px}
+#inCopies{width:40px}
+
+ 
+#stage{padding:12mm 16px 30mm;display:flex;flex-direction:column;align-items:center}
+.page{width:210mm;min-height:297mm;margin:0 auto 10mm;background:#fff;
+  box-shadow:0 2px 14px rgba(40,60,80,.16);padding:16.5mm 13mm 13.5mm;
+  display:flex;flex-direction:column;position:relative;flex:none}
+.page.land{width:297mm;height:210mm;min-height:0;padding:12mm}
+.sheet{width:184mm;height:264mm;flex:none;display:flex;flex-direction:column;position:relative}
+.page.land .landrow{display:flex;gap:20mm;width:272mm;height:183mm;margin:0 auto;position:relative}
+.sheet.two{width:126mm;height:183mm;padding-right:2mm;--rowW:124mm}
+.hd{height:16.5mm;flex:none;display:flex;align-items:flex-end;gap:3mm;overflow:hidden;
+  border-bottom:2.5px solid var(--ink);padding-bottom:1.2mm}
+.hd .hdt{display:flex;align-items:baseline;gap:2.6mm;min-width:0}
+.sheet.two .hd{height:13mm;border-bottom-width:1.5px;padding-bottom:.8mm}
+.hd .ttl{font-size:21pt;font-weight:800;letter-spacing:.5px;line-height:1.1;white-space:nowrap}
+.sheet.two .hd .ttl{font-size:16pt}
+.hd .sub{font-size:9pt;color:var(--ink2);margin:0;white-space:nowrap}
+.sheet.two .hd .sub{font-size:8pt;margin:0}
+.meta{margin-left:auto;font-size:8.5pt;color:var(--ink2);text-align:right;
+  line-height:1.8;white-space:nowrap}
+.sheet.two .meta{font-size:7.5pt;line-height:1.7}
+.rulebar{flex:none;border:1.3px dashed var(--line);border-radius:3mm;padding:1.7mm 2.4mm;
+  font-size:9.5pt;line-height:1.7;background:#fff;margin:1.6mm 0 3mm;overflow:hidden}
+.sheet.two .rulebar{font-size:8.6pt;line-height:1.6;padding:1.4mm 2mm;margin:1.4mm 0 2.4mm}
+.rulebar .tag{display:inline-block;background:var(--accent);color:#fff;border-radius:2mm;
+  padding:0 1.5mm;font-size:.9em;margin-right:1.6mm}
+.rulebar .diag{margin-left:2mm;white-space:nowrap}
+.rulebar .diag b{display:inline-block;min-width:5.4mm;border:1.3px solid var(--accent);
+  border-radius:1.2mm;background:#eaf4fc;color:var(--accent);text-align:center;
+  font-weight:800;padding:0 .7mm;line-height:1.3}
+.rulebar .diag .ok{color:#3a9a4e;font-weight:800;margin-left:1mm}
+.field{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.qrow{display:flex;align-items:center;justify-content:flex-start;width:var(--rowW,184mm);flex:none}
+.ft{height:6.5mm;flex:none;margin-top:auto;border-top:1px solid var(--line2);
+  padding-top:1.6mm;font-size:8.5pt;color:var(--ink2);display:flex;align-items:center;overflow:hidden}
+.sheet.two .ft{font-size:7.5pt;padding-top:1.2mm}
+.ft .sp{margin-left:auto;margin-right:2mm}   
+.sheet.two .ft .sp{margin-right:0}   
+
+ 
+.row{display:flex;gap:var(--cg);width:var(--rowW,184mm);align-items:stretch;flex:none;
+  --fs:16.4;
+  --bw:calc(var(--fs) * .54878mm);--bh:calc(var(--fs) * .4878mm);
+  --triW:calc(var(--fs) * .97561mm);--triH:calc(var(--fs) * .4878mm);
+  --gap:calc(var(--fs) * .4878mm)}
+.row.r3{--cw:calc((var(--rowW,184mm) - 2 * var(--cg)) / 3);--cg:5mm}
+.row.r2{--cw:calc((var(--rowW,184mm) - var(--cg)) / 2);--cg:5mm}
+.qcell{width:var(--cw);flex:none;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;min-width:0;height:100%}
+ 
+.qn{align-self:flex-start;flex:none;width:5mm;height:5mm;border:1.4px solid var(--ink);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font:800 8.6pt/1 "PingFang SC","Helvetica Neue",Arial,sans-serif;color:var(--ink);margin:0 0 1.3mm}
+.sheet.two .qn{width:4.2mm;height:4.2mm;font-size:7pt;margin-bottom:.9mm}
+.qb{--drop:1.2mm;position:relative;display:inline-flex;flex-direction:column;
+  padding-bottom:calc(var(--triH) * .62 + var(--drop));max-width:100%}
+.eqline{display:grid;grid-template-columns:1fr var(--gap) 1fr;align-items:end;
+  justify-items:center;width:max-content;max-width:100%;font-size:calc(var(--fs) * 1pt);
+  line-height:1;white-space:nowrap}
+.half{display:flex;align-items:flex-end;justify-content:center;min-width:0}
+.half>.num,.half>.op{position:relative;top:calc(var(--fs) * .055pt)}
+.num{font-size:1em;line-height:1;color:var(--ink);font-weight:600;flex:none}
+.op{font-size:.92em;line-height:1;color:var(--accent);font-weight:700;margin:0 .16em;flex:none}
+.box{width:var(--bw);height:var(--bh);border:1.5px solid var(--accent);border-radius:1mm;
+  background:#fff;flex:none;display:flex;align-items:center;justify-content:center;
+  font-size:1em;line-height:1;color:transparent;font-weight:700}
+.box.filled{color:var(--accent)}
+.beam{position:absolute;left:0;right:0;bottom:calc(var(--triH) * .62);height:.4mm;
+  background:var(--ink);opacity:.9}
+.tri{position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+  width:var(--triW);height:var(--triH);display:block;z-index:2}
+.tri path{fill:#fff;stroke:var(--ink);stroke-width:4.6;stroke-linejoin:round}
+.tri rect{fill:var(--ink)}
+
+ 
+.chain{width:var(--rowW,184mm);display:flex;flex-direction:column;align-items:center;position:relative;
+  --fs:16.4;
+  --bw:calc(var(--fs) * .54878mm);--bh:calc(var(--fs) * .4878mm);
+  --triW:calc(var(--fs) * .97561mm);--triH:calc(var(--fs) * .4878mm);
+  --cgap:calc(var(--fs) * .4878mm)}
+.chain>.qn{position:static;align-self:flex-start;margin:0 0 1mm}
+.cwrap{position:relative;width:100%;padding-bottom:calc(var(--triH) * .62 + 1.2mm)}
+.ceqline{display:grid;grid-template-columns:1fr var(--cgap) 1fr var(--cgap) 1fr;
+  align-items:end;justify-items:center;width:100%;font-size:calc(var(--fs) * 1pt);
+  line-height:1;white-space:nowrap}
+.chalf{display:flex;align-items:flex-end;justify-content:center;min-width:0;width:100%}
+.chalf>.num,.chalf>.op{position:relative;top:calc(var(--fs) * .055pt)}
+.cbeam{position:absolute;bottom:calc(var(--triH) * .62);height:.4mm;background:var(--ink);opacity:.9}
+.cbeam.l{left:0;width:calc((100% - 2 * var(--cgap)) / 3 * 2 + var(--cgap))}
+.cbeam.r{left:calc((100% - 2 * var(--cgap)) / 3 + var(--cgap));right:0}
+.ctri{position:absolute;bottom:0;width:var(--triW);height:var(--triH);display:block;z-index:2;
+  transform:translateX(-50%)}
+.ctri.a{left:calc((100% - 2 * var(--cgap)) / 3 + var(--cgap) / 2)}
+.ctri.b{left:calc((100% - 2 * var(--cgap)) / 3 * 2 + var(--cgap) * 1.5)}
+.ctri path{fill:#fff;stroke:var(--ink);stroke-width:4.6;stroke-linejoin:round}
+.ctri rect{fill:var(--ink)}
+ 
+.chain2row{display:flex;gap:8mm;width:var(--rowW,184mm);align-items:flex-start;flex:none}
+.chain.mini{width:88mm}
+
+ 
+.cut{position:absolute;top:-4mm;bottom:-4mm;left:126mm;width:20mm;background:#fff;z-index:3;
+  display:flex;align-items:center;justify-content:center}
+.cut::before{content:"";position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);
+  border-left:1.4px dashed #9fb0c0}
+.cut span{position:relative;background:#fff;padding:2mm 0;
+  font:8pt/1.45 "PingFang SC","Microsoft YaHei",sans-serif;color:#8a97a5;
+  writing-mode:vertical-rl;letter-spacing:.16em;white-space:nowrap}
+
+ 
+.page.ans{min-height:297mm}
+.page.ans.land{min-height:0;height:210mm}
+.anshd{display:flex;align-items:baseline;gap:4mm;border-bottom:1.2px solid var(--ink);
+  padding-bottom:2mm;margin-bottom:4mm;flex:none}
+.anshd .t{font-size:15pt;font-weight:800}
+.anshd .s{font-size:9pt;color:var(--ink2)}
+.ansrow{display:flex;gap:20mm;width:272mm;margin:0 auto}
+.ansSec{width:184mm;flex:none;display:flex;flex-direction:column;gap:1.6mm;min-width:0}
+.page.ans.land .ansSec{width:126mm}
+.ansSec .sec{font-size:9pt;font-weight:700;color:var(--ink2);
+  border-bottom:1px solid var(--line2);padding-bottom:1mm;flex:none}
+.ansGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2mm 5mm}
+.page.ans.land .ansGrid{grid-template-columns:repeat(2,1fr);gap:1mm 4mm}
+.aitem{font-size:9pt;line-height:1.66;white-space:nowrap;overflow:hidden}
+.aitem.c{white-space:normal;overflow:visible}
+.aitem .an{font-weight:800;color:var(--accent)}
+.ansft{margin-top:auto;border-top:1px solid var(--line2);padding-top:2mm;
+  font-size:8pt;color:var(--ink2);flex:none}
+
+ 
+#probeout{display:none;margin:12px 16px;background:#1e2a33;color:#d8e6f0;
+  padding:12px 14px;border-radius:8px;font:11px/1.55 ui-monospace,Menlo,monospace;
+  white-space:pre-wrap;overflow:auto}
+#probeout.show{display:block}
+
+@media print{
+  body{background:#fff;padding:0}
+  .toolbar,.statrow,#stat,#probeout{display:none!important}
+  #stage{padding:0;display:block}
+  .page{width:auto;height:auto;min-height:0;margin:0;padding:0;box-shadow:none;
+    page-break-after:always;display:block}
+  .page:last-child{page-break-after:auto}
+  .page.land{width:auto;height:auto;padding:0}
+  .page.ans{min-height:0}
+  .page.ans.land{min-height:0;height:auto}
+  .sheet{box-shadow:none}
+  .page.land .landrow{margin:0 auto}
+  .cut{top:0;bottom:0}
+}
+@page{size:A4 portrait;margin:16.5mm 13mm 13.5mm}
+
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div class="toprow">
+    <h1><span data-zh="数秤平平" data-en="Number Balance">数秤平平</span>
+      <small data-zh="天平两端相等 · 加减乘除与小数" data-en="Balance both sides · + − × ÷ with decimals">天平两端相等 · 加减乘除与小数</small></h1>
+    <span class="hint" id="stat"></span>
+    <span class="seg mini langseg" id="segLang"><button data-l="zh">中文</button><button data-l="en">EN</button></span>
+  </div>
+  <div class="urow">
+    <fieldset class="fset"><legend data-zh="运算" data-en="Operations">运算</legend>
+      <span class="seg sym" id="segOps">
+        <button data-op="add" aria-label="加" title="加">＋</button>
+        <button data-op="sub" aria-label="减" title="减">−</button>
+        <button data-op="mul" aria-label="乘" title="乘">×</button>
+        <button data-op="div" aria-label="除" title="除">÷</button>
+      </span>
+    </fieldset>
+    <fieldset class="fset"><legend data-zh="数的范围" data-en="Number range">数的范围</legend>
+      <div class="btns"><span class="seg" id="segR">
+        <button data-r="10" data-zh="10以内" data-en="Within 10">10以内</button>
+        <button data-r="20" data-zh="20以内" data-en="Within 20">20以内</button>
+        <button data-r="100" data-zh="100以内" data-en="Within 100">100以内</button>
+        <button data-r="dec" data-zh="小数" data-en="Decimals">小数</button>
+      </span></div>
+    </fieldset>
+    <fieldset class="fset"><legend data-zh="小数位" data-en="Decimal places">小数位</legend>
+      <div class="btns">
+        <label class="chk" id="lblDp1"><input type="checkbox" id="dp1"><span data-zh="1 位" data-en="1 dp">1 位</span></label>
+        <label class="chk" id="lblDp2"><input type="checkbox" id="dp2"><span data-zh="2 位" data-en="2 dp">2 位</span></label>
+      </div>
+      <div class="tip" data-zh="版面放不下的位自动灰掉。" data-en="Places that cannot fit grey out.">版面放不下的位自动灰掉。</div>
+      <span class="dphint" id="dpHint" hidden></span>
+    </fieldset>
+    <fieldset class="fset"><legend data-zh="题型" data-en="Question types">题型</legend>
+      <span class="seg" id="segS">
+        <button data-s="21" data-zh="2对1" data-en="2 vs 1">2对1</button>
+        <button data-s="22" data-zh="2对2" data-en="2 vs 2">2对2</button>
+        <button data-s="23" data-zh="2对3" data-en="2 vs 3">2对3</button>
+        <button data-s="chain" id="btnChain" data-zh="算式串" data-en="Equation chain">算式串</button>
+      </span>
+    </fieldset>
+    <fieldset class="fset out"><legend data-zh="份数 · 种子 · 版面" data-en="Copies · Seed · Layout">份数 · 种子 · 版面</legend>
+      <div class="btns">
+        <span><input type="number" id="inCopies" min="1" max="6" value="1"> <span data-zh="份" data-en="copies">份</span></span>
+        <span><span data-zh="种子" data-en="seed">种子</span> <input type="number" id="inSeed" min="1" max="99999999" value=""></span>
+        <label class="chk"><input type="checkbox" id="chkAns" checked><span data-zh="附答案页" data-en="Answer key">附答案页</span></label>
+      </div>
+      <div class="btns">
+        <span class="seg" id="segVol">
+          <button data-v="one" data-zh="一页一卷" data-en="One sheet">一页一卷</button><button data-v="two" data-zh="一页两卷" data-en="Two sheets">一页两卷</button>
+        </span>
+        <label class="chk"><input type="checkbox" id="chkHdr" checked><span data-zh="页眉" data-en="Header">页眉</span></label>
+        <label class="chk"><input type="checkbox" id="chkRule" checked><span data-zh="说明" data-en="Rule">说明</span></label>
+      </div>
+    </fieldset>
+    <div class="act">
+      <button class="btn sec" id="btnSeed" data-zh="换一批" data-en="New set">换一批</button>
+      <button class="btn pri" id="btnPrint" data-zh="打印 / 存 PDF" data-en="Print / PDF">打印 / 存 PDF</button>
+    </div>
+  </div>
+</div>
+
+<div id="stage"></div>
+<pre id="probeout"></pre>
+<script>
+"use strict";
+ 
+const GEO={page:[210,297],land:[297,210],margin:[16.5,13,13.5],margin2:[12,12,12],
+  sheet:[184,264],sheet2:[126,183],seam:20,hd:16.5,hd2:13,ft:6.5,ft2:6.5,title:19};
+const PXMM=96/25.4;
+const DEF={ops:"add,sub,mul,div",ranges:"10,dec",dp:"1,2",shapes:"21,22,23,chain",
+  vol:"one",lang:"zh",ans:"page",seed:"20261128",copies:1,hdr:1,rule:1,bad:""};
+const QP=new URLSearchParams(location.search);
+ 
+function dateSeed(){
+  const o=QP.get("today");
+  if(o&&/^\d{8}$/.test(o))return parseInt(o,10)>>>0;
+  const d=new Date();
+  return (d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate())>>>0;
+}
+const S={};
+(function(){
+  const list=(k,ok,def)=>{
+    const a=String(QP.get(k)||"").split(",").filter(x=>ok.indexOf(x)>=0);
+    return a.length?a:def.slice();
+  };
+  S.ops=new Set(list("ops",["add","sub","mul","div"],["add","sub","mul","div"]));
+  S.ranges=new Set(list("ranges",["10","20","100","dec"],["10","dec"]));
+  S.shapes=new Set(list("shapes",["21","22","23","chain"],["21","22","23","chain"]));
+  S.dpWant=3;
+  if(QP.has("dp")){
+    let m=0;String(QP.get("dp")||"").split(",").forEach(x=>{
+      if(x==="1")m|=1;if(x==="2")m|=2;
+    });
+    if(m)S.dpWant=m;
+  }else if(QP.get("d23")==="0")S.dpWant=1;
+  S.dpOff=0;S.dp=S.dpWant;
+  S.vol=QP.get("vol")==="two"?"two":"one";
+  S.lang=QP.get("lang")==="en"?"en":"zh";
+  S.ans=QP.get("ans")==="no"?"no":"page";
+  S.seed=(parseInt(QP.get("seed"),10)||dateSeed())>>>0;
+  S.copies=Math.max(1,Math.min(6,parseInt(QP.get("copies"),10)||1));
+  S.hdr=QP.get("hdr")!=="0";
+  S.rule=QP.get("rule")!=="0";
+  S.bad=QP.get("bad")||"";
+  S.rot=QP.get("rot")!=="0";
+  S.fam=QP.get("fam")!=="0";
+  S.plan=QP.get("plan")!=="0";
+  S.loneShare=Math.min(.5,Math.max(0,parseFloat(QP.get("lone"))||0.2));
+   
+  if(S.bad==="fam0")S.fam=false;
+  if(S.bad==="rot0")S.rot=false;
+  if(S.bad==="plan0")S.plan=false;
+  if(S.bad==="seed0")S.seed=20261128;   
+})();
+const OPS=[["add","+"],["sub","−"],["mul","×"],["div","÷"]];
+const OPSYM={add:"+",sub:"−",mul:"×",div:"÷"};
+const OPNAME={add:"加",sub:"减",mul:"乘",div:"除"};
+const OPNAME_EN={add:"add",sub:"subtract",mul:"multiply",div:"divide"};
+const SHW={"21":5,"22":2,"23":2,"chain":1};
+const SHNAME={"21":"2对1","22":"2对2","23":"2对3","chain":"算式串"};
+const SH_EN={"21":"2 vs 1","22":"2 vs 2","23":"2 vs 3","chain":"equation chain"};
+const RNAME={"10":"10以内","20":"20以内","100":"100以内","dec":"小数"};
+const RN_EN={"10":"within 10","20":"within 20","100":"within 100","dec":"decimals"};
+const $=s=>document.querySelector(s);
+const $$=s=>Array.prototype.slice.call(document.querySelectorAll(s));
+const stage=$('#stage'),probeout=$('#probeout');
+let RENDER=null;
+const mm=v=>(Math.round(v*100)/100).toFixed(2);
+const pt=fs=>fs*2.8346;
+function L(zh,en){return S.lang==="en"?en:zh;}
+function opsOf(set){return OPS.filter(p=>set.has(p[0])).map(p=>p[1]);}
+function selShapes(){return ["21","22","23","chain"].filter(s=>S.shapes.has(s));}
+function hasDec(){return S.ranges.has("dec");}
+function activeDp(){
+  const m=S.dpWant&~S.dpOff;
+  return m||(S.dpWant&-S.dpWant)||1;
+}
+function dpName(b){return b===1?L("1 位","1 dp"):L("2 位","2 dp");}
+function intUs(){return ["10","20","100"].filter(u=>S.ranges.has(u)).map(Number);}
+function rng(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;
+  let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);
+  return ((t^t>>>14)>>>0)/4294967296;};}
+function shuffle(a,R){for(let i=a.length-1;i>0;i--){const j=(R()*(i+1))|0,t=a[i];a[i]=a[j];a[j]=t;}return a;}
+ 
+function fmtU(u,sc){
+  if(sc===1)return String(u);
+  let s=(u/sc).toFixed(3).replace(/0+$/,"").replace(/\.$/,"");
+  return s==="-0"?"0":s;
+}
+function decPlacesU(u,sc){
+  if(sc===1)return 0;
+  const s=fmtU(u,sc),i=s.indexOf(".");
+  return i<0?0:s.length-i-1;
+}
+function isIntU(u,sc){return u%sc===0;}
+function evalUnits(ns,ops,sc){
+  const terms=[ns[0]],adds=[];
+  for(let i=0;i<ops.length;i++){
+    const op=ops[i],w=ns[i+1];
+    if(op==="+"){adds.push("+");terms.push(w);}
+    else if(op==="−"){adds.push("−");terms.push(w);}
+    else if(op==="×"){
+      const a=terms[terms.length-1],p=a*w;
+      if(p%sc!==0)return {ok:false,vals:terms.slice()};
+      terms[terms.length-1]=p/sc;
+    }else if(op==="÷"){
+      const a=terms[terms.length-1];
+      if(!w)return {ok:false,vals:terms.slice()};
+      const num=a*sc;
+      if(num%w!==0)return {ok:false,vals:terms.slice()};
+      terms[terms.length-1]=num/w;
+    }
+  }
+  let v=terms[0];const vals=terms.slice();
+  for(let i=0;i<adds.length;i++){
+    v=adds[i]==="+"?v+terms[i+1]:v-terms[i+1];
+    if(v<0)return {ok:false,vals:vals.concat([v])};
+    vals.push(v);
+  }
+  return {ok:Number.isInteger(v)&&v>0,end:v,vals:vals};
+}
+ 
+const DIV100=[2,3,4,5,6,7,8,9,10,20,25,50];
+function okMul100(a,b){return a>=2&&b>=2&&a<=100&&b<=100&&(a<=10||b<=10);}
+ 
+function cancelOps(ns,ops,sc){
+  for(let i=1;i<ops.length;i++){
+    const o1=ops[i-1],o2=ops[i],b=ns[i],c=ns[i+1];
+    if(o1==="×"&&o2==="÷"&&b===c)return true;
+    if(o1==="×"&&o2==="÷"&&ns[i-1]===c)return true;     
+    if(o1==="×"&&o2==="×"&&b*c===sc*sc)return true;     
+    if(o1==="÷"&&o2==="×"&&b===c)return true;
+    if(o1==="÷"&&o2==="÷"&&b*c===sc*sc)return true;
+  }
+  return false;
+}
+function domOkInt(ns,ops,U,bi){
+  for(let i=0;i<ns.length;i++){
+    const n=ns[i];
+    if(!(Number.isInteger(n)&&n>=1&&n<=U))return false;
+  }
+  if(cancelOps(ns,ops,1))return false;
+  for(let i=0;i<ops.length;i++){
+    const op=ops[i],a=ns[i],b=ns[i+1];
+    if(U>=100){
+      if(op==="×"&&!okMul100(a,b))return false;
+      if(op==="÷"&&!(DIV100.indexOf(b)>=0))return false;
+    }else{
+      if(op==="×"&&!(a>=2&&a<=9&&b>=2&&b<=9))return false;
+      if(op==="÷"&&!(b>=2&&b<=9&&a>=1&&a<=2*U))return false;
+    }
+  }
+  return true;
+}
+function legalIntSide(s,U){
+  const e=evalUnits(s.ns,s.ops,1);
+  return e.ok&&domOkInt(s.ns,s.ops,U,s.bi);
+}
+function legalIntQ(q){
+  const e0=evalUnits(q.sides[0].ns,q.sides[0].ops,1),
+        e1=evalUnits(q.sides[1].ns,q.sides[1].ops,1);
+  if(!e0.ok||!e1.ok||e0.end!==e1.end)return false;
+  const V=e0.end;
+  if(!(V>=1&&V<=q.U))return false;
+  return legalIntSide(q.sides[0],q.U)&&legalIntSide(q.sides[1],q.U);
+}
+function solveInt(q){
+  const bq=q.sides[q.blankSide],p=bq.bi,orig=bq.ns[p];let n=0,ans=0;
+  for(let s=1;s<=2*q.U;s++){
+    bq.ns[p]=s;
+    if(legalIntQ(q)){n++;ans=s;}
+  }
+  bq.ns[p]=orig;
+  return {n:n,s:ans};
+}
+ 
+const DEC_CACHE={};
+ 
+function decVals(mask){
+  const key=String(mask);
+  if(DEC_CACHE[key])return DEC_CACHE[key];
+  const set=new Set();
+  for(let i=10;i<=90;i+=10)set.add(i*100);     
+  set.add(10000);                               
+  if(mask&1)for(let i=1;i<=99;i++)if(i%10)set.add(i*100);
+  if(mask&2)for(let i=5;i<=995;i+=10)set.add(i*10);
+   
+  if(mask&4)[125,375,625,875,1125,1375,1625,1875].forEach(v=>set.add(v));
+  const arr=[...set].sort((a,b)=>a-b);
+  DEC_CACHE[key]=arr;
+  return arr;
+}
+function decSet(mask){return new Set(decVals(mask));}
+ 
+function decNice(v){return isIntU(v,1000)||decPlacesU(v,1000)<=1||v%250===0;}
+function decTrim(list){
+  if(list.length<2)return list;
+  const kept=list.filter(function(it){
+    for(const v of it)if(!decNice(v))return false;
+    return true;
+  });
+  return kept.length?kept:list;
+}
+ 
+const MUL_FRIENDLY=new Set([125,250,375,500,625,750,875,1250,2500]);
+const DIV_OK=new Set([2,3,4,5,6,7,8,9,10,20,25,50,100,0.1,0.2,0.25,0.4,0.5,0.8]);
+function easyMul(a,b){
+  if(a===1000||b===1000)return false;               
+  const pa=decPlacesU(a,1000),pb=decPlacesU(b,1000);
+  const okF=(v,p)=>p<=1||MUL_FRIENDLY.has(v);
+  if(!okF(a,pa)||!okF(b,pb))return false;
+  if(pa>=2&&!isIntU(b,1000))return false;           
+  if(pb>=2&&!isIntU(a,1000))return false;
+  return true;
+}
+function easyDiv(b,chain){return DIV_OK.has(b/1000);}
+function decGivenSet(mask){
+   
+  return decSet(mask);
+}
+function legalDecSide(s,mask,opsSel,chain){
+  const e=evalUnits(s.ns,s.ops,1000);
+  if(!e.ok)return false;
+  if(cancelOps(s.ns,s.ops,1000))return false;
+  const set=chain?null:decSet(mask);
+  for(let i=0;i<s.ns.length;i++){
+    const n=s.ns[i];
+    if(i===s.bi)continue;
+    if(!set||!set.has(n)){
+      if(!chain)return false;
+      if(!(n>0&&n<=100000))return false;
+    }
+  }
+  for(let i=0;i<s.ops.length;i++){
+    const op=s.ops[i],a=s.ns[i],b=s.ns[i+1];
+    if(opsSel.indexOf(op)<0)return false;
+    if(op==="×"&&!easyMul(a,b))return false;
+    if(op==="÷"&&!easyDiv(b,chain))return false;
+  }
+  return true;
+}
+function legalDecQ(q){
+  const opsSel=opsOf(S.ops);
+  const e0=evalUnits(q.sides[0].ns,q.sides[0].ops,1000),
+        e1=evalUnits(q.sides[1].ns,q.sides[1].ops,1000);
+  if(!e0.ok||!e1.ok||e0.end!==e1.end)return false;
+  const V=e0.end;
+  if(!(V>0&&V<=10000))return false;
+  if(!decSet(S.dp).has(V))return false;
+  if(!legalDecSide(q.sides[0],S.dp,opsSel,false)||
+     !legalDecSide(q.sides[1],S.dp,opsSel,false))return false;
+   
+  let dec=false;
+  for(const s of q.sides)for(let i=0;i<s.ns.length;i++)
+    if(decPlacesU(s.ns[i],1000)>0)dec=true;
+  if(!dec)return false;
+  return true;
+}
+function solveDec(q){
+  const bq=q.sides[q.blankSide],p=bq.bi,orig=bq.ns[p];let n=0,ans=0;
+  for(const s of decVals(S.dp)){
+    bq.ns[p]=s;
+    if(legalDecQ(q)){n++;ans=s;}
+  }
+  bq.ns[p]=orig;
+  return {n:n,s:ans};
+}
+ 
+const POOL={};
+function poolKey(U,ops){return U+"|"+ops.join("");}
+function buildPool(U,ops){
+  const key=poolKey(U,ops);
+  if(POOL[key])return POOL[key];
+  const K=[null,new Map(),new Map(),new Map()];
+  const B=[null,[new Map()],[new Map(),new Map()],[new Map(),new Map(),new Map()]];
+  const add=(map,V,o)=>{let a=map.get(V);if(!a)map.set(V,a=[]);a.push(o);};
+  for(let v=1;v<=U;v++)add(K[1],v,{ns:[v],ops:[]});
+  for(let s=1;s<=U;s++)add(B[1][0],s,{ns:[s],ops:[],bi:0,s:s});
+  for(const op of ops)for(let a=1;a<=U;a++)for(let b=1;b<=U;b++){
+    const ns=[a,b],os=[op];
+    if(!domOkInt(ns,os,U,-1))continue;
+    const t=evalUnits(ns,os,1);
+    if(t.ok&&t.end>=1&&t.end<=U)add(K[2],t.end,{ns:ns,ops:os});
+  }
+  for(let p=0;p<2;p++)for(const op of ops)for(let s=1;s<=2*U;s++)for(let o=1;o<=U;o++){
+    const ns=p===0?[s,o]:[o,s],os=[op];
+    if(!domOkInt(ns,os,U,p))continue;
+    const t=evalUnits(ns,os,1);
+    if(t.ok&&t.end>=1&&t.end<=U)add(B[2][p],t.end,{ns:ns,ops:os,bi:p,s:s});
+  }
+  for(const o1 of ops)for(const o2 of ops){
+    const os=[o1,o2];
+    for(let a=1;a<=U;a++)for(let b=1;b<=U;b++)for(let c=1;c<=U;c++){
+      const ns=[a,b,c];
+      if(!domOkInt(ns,os,U,-1))continue;
+      const t=evalUnits(ns,os,1);
+      if(t.ok&&t.end>=1&&t.end<=U)add(K[3],t.end,{ns:ns,ops:os});
+    }
+  }
+  for(let p=0;p<3;p++)for(const o1 of ops)for(const o2 of ops){
+    const os=[o1,o2];
+    for(let s=1;s<=2*U;s++)for(let a=1;a<=U;a++)for(let b=1;b<=U;b++){
+      const ns=p===0?[s,a,b]:p===1?[a,s,b]:[a,b,s];
+      if(!domOkInt(ns,os,U,p))continue;
+      const t=evalUnits(ns,os,1);
+      if(t.ok&&t.end>=1&&t.end<=U)add(B[3][p],t.end,{ns:ns,ops:os,bi:p,s:s});
+    }
+  }
+  const P={K:K,B:B,U:U,ops:ops,n:{K:K.map(m=>m?m.size:0),B:B.map(m=>m?m.map(x=>x.size):0)}};
+  POOL[key]=P;
+  return P;
+}
+function pickCand(list,ctx,R){
+  if(!list||!list.length)return null;
+  let best=null,bs=1e9;
+  const tries=Math.min(list.length,24);
+  for(let i=0;i<tries;i++){
+    const e=list[(R()*list.length)|0];
+    let sc=R()*.35;
+    for(const o of e.ops)sc+=(ctx.opUse[o]||0);
+    if(sc<bs){bs=sc;best=e;}
+  }
+  return best;
+}
+function tryOne(P,mB,mK,p,ctx,R,wide){
+  const bm=P.B[mB][p],km=P.K[mK];
+  if(!bm||!km||!bm.size||!km.size)return null;
+  const vs=[];
+  bm.forEach(function(_,V){if(km.has(V))vs.push(V);});
+  if(!vs.length)return null;
+  shuffle(vs,R);
+  vs.sort(function(a,b){return (ctx.valUse[a]||0)-(ctx.valUse[b]||0);});
+  const cand=wide?vs:vs.slice(0,12);
+  for(const V of cand){
+    const be=pickCand(bm.get(V),ctx,R),ke=pickCand(km.get(V),ctx,R);
+    if(be&&ke)return {be:be,ke:ke,V:V};
+  }
+  return null;
+}
+function canonSide(s,sc,nb){
+  const toks=[];
+  for(let i=0;i<s.ns.length;i++){
+    toks.push((!nb&&i===s.bi)?"□":fmtU(s.ns[i],sc));
+    if(i<s.ops.length)toks.push(s.ops[i]);
+  }
+  const set=new Set(s.ops);
+  if(s.ops.length>0&&set.size===1&&(s.ops[0]==="+"||s.ops[0]==="×")){
+    const nums=[];for(let i=0;i<toks.length;i+=2)nums.push(toks[i]);
+    nums.sort();
+    const out=[];for(let i=0;i<nums.length;i++){out.push(nums[i]);if(i<s.ops.length)out.push(s.ops[0]);}
+    return out.join("");
+  }
+  return toks.join("");
+}
+function canonQ(q){
+  const sc=q.kind==="int"?1:1000;
+  const a=canonSide(q.sides[0],sc),b=canonSide(q.sides[1],sc);
+  return a<b?a+"＝"+b:b+"＝"+a;
+}
+
+ 
+
+
+function nearestOp(s,p){
+  if(!s.ops.length)return "";
+  return s.ops[p===0?0:Math.min(p-1,s.ops.length-1)];
+}
+const RESNAME={"+":"求和","−":"求差","×":"求积","÷":"求商"};
+function formName(q){
+  if(q.chain)return "串";
+  const b=q.sides[q.blankSide],k=q.sides[1-q.blankSide];
+  if(b.ns.length===1){
+    const st=new Set(k.ops);
+    return RESNAME[st.size===1?nearestOp(k,0):""]||"求结果";
+  }
+  const o=nearestOp(b,q.blankIdx),p=q.blankIdx;
+  if(o==="−")return p===0?"求被减数":"求减数";
+  if(o==="÷")return p===0?"求被除数":"求除数";
+  if(o==="+")return "求加数";
+  if(o==="×")return "求因数";
+  return "求结果";
+}
+ 
+function formUniverse(sc){
+  const ops=opsOf(S.ops),out={},arr=[];
+  const hasExp=(sc["21"]||0)+(sc["22"]||0)+(sc["23"]||0)>0;
+  const hasLone=(sc["21"]||0)+(sc["23"]||0)>0;
+  const add=f=>{if(!out[f]){out[f]=1;arr.push(f);}};
+  if(ops.indexOf("+")>=0){if(hasLone)add("求和");if(hasExp)add("求加数");}
+  if(ops.indexOf("−")>=0){if(hasLone)add("求差");if(hasExp){add("求减数");add("求被减数");}}
+  if(ops.indexOf("×")>=0){if(hasLone)add("求积");if(hasExp)add("求因数");}
+  if(ops.indexOf("÷")>=0){if(hasLone)add("求商");if(hasExp){add("求除数");add("求被除数");}}
+  if(!arr.length)arr.push("求结果");
+  return arr;
+}
+function applyFormCap(ctx,sc,nQ){
+  const nNon=Math.max(1,nQ-(sc.chain||0));
+  const forms=formUniverse(sc);
+  const capN=Math.max(2,Math.ceil(nNon/forms.length)+1);
+  ctx.forms=forms;
+  forms.forEach(f=>{ctx.cap[f]=capN;});
+  ctx.cap["求结果"]=capN;
+  ctx.cap["串"]=sc.chain||99;
+}
+
+
+
+function famKey(q){
+  if(q.chain)return "";
+  const ns=[];
+  for(let i=0;i<2;i++)q.sides[i].ns.forEach(v=>ns.push(v));
+  ns.sort((a,b)=>a-b);
+  return ns.join(",");
+}
+
+
+
+function famOpKey(q){
+  if(q.chain)return "";
+  const ns=[],os=[];
+  for(let i=0;i<2;i++){const s=q.sides[i];
+    s.ns.forEach(v=>ns.push(v)); s.ops.forEach(o=>os.push(o));}
+  ns.sort((a,b)=>a-b); os.sort();
+  return ns.join(",")+"|"+os.join("");
+}
+function famBad(q,ctx){
+  const ok=famOpKey(q);
+  if(ctx.famOn!==false&&ok&&ctx.famOp[ok])return "famop";
+  const fk=famKey(q);
+  return ctx.famSoft!==false&&fk&&ctx.fam[fk]?"fam":"";
+}
+function wantBad(q,ctx){
+  return ctx.want&&formName(q)!==ctx.want?"want":"";
+}
+function formBad(q,ctx){
+  const f=formName(q);
+  const c=ctx.cap[f]===undefined?99:ctx.cap[f];
+  if((ctx.formUse[f]||0)>=c)return "cap";
+  if(ctx.formWin.indexOf(f)>=0)return "adj";
+  return "";
+}
+function formMark(q,ctx){
+  const f=formName(q);
+  ctx.formUse[f]=(ctx.formUse[f]||0)+1;
+  ctx.prevForm=f;
+  const fk=famKey(q);
+  if(fk)ctx.fam[fk]=(ctx.fam[fk]||0)+1;
+  const ok=famOpKey(q);
+  if(ok)ctx.famOp[ok]=(ctx.famOp[ok]||0)+1;
+  ctx.formWin.push(f);
+  if(ctx.formWin.length>2)ctx.formWin.shift();
+}
+ 
+function revolvable(s){
+  if(s.ns.length!==2||s.ops.length!==1)return false;
+  return s.ops[0]==="+"||s.ops[0]==="×";
+}
+function patOf(q,mv,rv){
+  const bs=mv?1-q.blankSide:q.blankSide,out=[];
+  for(let i=0;i<2;i++){
+    const si=mv?1-i:i,s=q.sides[si];
+    const ns=s.ns.slice();let bi=(bs===i)?q.blankIdx:-1;
+    if(rv&&revolvable(s)){ns.reverse();if(bi>=0)bi=ns.length-1-bi;}
+    const t=[];
+    for(let j=0;j<ns.length;j++){t.push(j===bi?"□":"n");if(j<s.ops.length)t.push(s.ops[j]);}
+    out.push(t.join(""));
+  }
+  return out.join("＝");
+}
+function applyRot(q,mv,rv){
+  if(rv)for(let i=0;i<2;i++){
+    const s=q.sides[i];
+    if(revolvable(s)){s.ns.reverse();if(s.bi>=0)s.bi=s.ns.length-1-s.bi;}
+  }
+  if(mv){q.sides.reverse();q.blankSide=1-q.blankSide;}
+  q.blankIdx=q.sides[q.blankSide].bi;
+}
+ 
+function ordBitOf(q,mv,rv){
+  const order=mv?[1,0]:[0,1];
+  for(let i=0;i<2;i++){
+    const s=q.sides[order[i]];
+    if(!revolvable(s))continue;
+    const ns=rv?s.ns.slice().reverse():s.ns;
+    return ns[0]>ns[1]?1:0;
+  }
+  return -1;
+}
+function rotateForms(qs,R){
+  let par=0,lonePar=0,prev="",lastRv=-1,lastMv=-1,prevBit=-1;
+  for(const q of qs){
+    if(q.chain){prev="";continue;}
+    const lone=q.sides[q.blankSide].ns.length===1;
+     
+    const want=lone?((lonePar%2)?0:1):-1;
+    const order=[[0,0],[1,1],[0,1],[1,0]];
+    let pick=null,sig="";
+    const cands=[];
+    for(let k=0;k<4;k++){
+      const v=order[(par+k)%4];
+      if(want>=0&&((v[0]?1-q.blankSide:q.blankSide)!==want))continue;
+      const s=patOf(q,v[0],v[1]);
+      if(s!==prev)cands.push([v,s]);
+    }
+     
+    cands.sort(function(a,b){
+      const sc=function(v){
+        const bit=ordBitOf(q,v[0],v[1]);
+        let x=0;
+        if(bit>=0&&prevBit>=0&&bit===prevBit)x+=4;
+        if(v[1]===lastRv)x+=2;
+        if(v[0]===lastMv)x+=1;
+        return x;
+      };
+      return sc(a[0])-sc(b[0]);
+    });
+    if(cands.length){pick=cands[0][0];sig=cands[0][1];}
+    if(!pick){
+      for(let k=0;k<4;k++){
+        const v=order[(par+k)%4];
+        if(want>=0&&((v[0]?1-q.blankSide:q.blankSide)!==want))continue;
+        pick=v;break;
+      }
+      if(!pick)pick=[0,0];
+      sig=patOf(q,pick[0],pick[1]);
+    }
+    applyRot(q,pick[0],pick[1]);
+    lastMv=pick[0];lastRv=pick[1];
+    const pb=ordBitOf(q,0,0);
+    if(pb>=0)prevBit=pb;
+    if(lone)lonePar++;
+    prev=sig;par++;
+  }
+}
+
+ 
+
+
+
+
+const LONE_SET=["求和","求差","求积","求商"];
+function isLoneForm(f){return LONE_SET.indexOf(f)>=0;}
+function opOfForm(f){
+  return {"求和":"+","求差":"−","求积":"×","求商":"÷","求加数":"+",
+    "求减数":"−","求被减数":"−","求因数":"×","求除数":"÷","求被除数":"÷"}[f]||"";
+}
+function posOfForm(f){
+  if(f==="求被减数"||f==="求被除数")return 0;
+  if(f==="求减数"||f==="求除数")return 1;
+  return -1;
+}
+function pickBlankSide(s0,s1,want,R){
+  if(!want)return R()<.5?0:1;
+  const lone=isLoneForm(want);
+  const c=[0,1].filter(i=>{const L=(i===0?s0:s1).ns.length;return lone?L===1:L>1;});
+  if(!c.length)return R()<.5?0:1;
+  return c[(R()*c.length)|0];
+}
+function formPlan(shapes,ctx){
+  const ops=opsOf(S.ops),loneKeys=[],expKeys=[];
+  if(ops.indexOf("+")>=0){loneKeys.push("求和");expKeys.push("求加数");}
+  if(ops.indexOf("−")>=0){loneKeys.push("求差");expKeys.push("求减数");expKeys.push("求被减数");}
+  if(ops.indexOf("×")>=0){loneKeys.push("求积");expKeys.push("求因数");}
+  if(ops.indexOf("÷")>=0){loneKeys.push("求商");expKeys.push("求除数");expKeys.push("求被除数");}
+  const nc=[],idx21=[];
+  shapes.forEach(function(k,i){if(k==="chain")return;nc.push(i);if(k==="21")idx21.push(i);});
+  const N=nc.length,plan={};
+  const loneN=Math.min(idx21.length,Math.round(N*(ctx.loneShare||0.2)));
+  const split=function(keys,total){
+    const out={};
+    if(!keys.length||total<=0)return out;
+    const per=Math.floor(total/keys.length);
+    keys.forEach(f=>{out[f]=per;});
+    let used=per*keys.length,gi=0;
+    while(used<total){out[keys[gi%keys.length]]++;used++;gi++;}
+    return out;
+  };
+  const aL=split(loneKeys,loneN),aE=split(expKeys,N-loneN);
+  const ensure=function(a,keys){
+    keys.forEach(function(f){
+      if((a[f]||0)>0)return;
+      let big=null;
+      keys.forEach(function(g){if(a[g]!==undefined&&(big===null||a[g]>a[big]))big=g;});
+      if(big!==null&&a[big]>1){a[big]--;a[f]=1;}
+    });
+  };
+  ensure(aL,loneKeys);ensure(aE,expKeys);
+   
+  const loneList=[];
+  loneKeys.forEach(function(f){for(let c=0;c<(aL[f]||0);c++)loneList.push(f);});
+  const usedI={};
+  loneList.forEach(function(f,j){
+    const pos=loneList.length>1?Math.round(j*(idx21.length-1)/(loneList.length-1)):0;
+    let hit=-1;
+    for(let x=pos;x<idx21.length;x++)if(!usedI[idx21[x]]){hit=idx21[x];break;}
+    if(hit<0)hit=idx21.filter(i=>!usedI[i])[0];
+    if(hit===undefined)return;
+    usedI[hit]=1;plan[hit]=f;
+  });
+  const rem={};
+  loneKeys.forEach(f=>{rem[f]=(aL[f]||0)-loneList.filter(x=>x===f).length;});
+  expKeys.forEach(f=>{rem[f]=aE[f]||0;});
+  let prev="",prev2="";
+  for(let z=0;z<nc.length;z++){
+    const i=nc[z];
+    if(plan[i]){prev2=prev;prev=plan[i];continue;}
+    let elig=loneKeys.concat(expKeys).filter(function(f){
+      if(rem[f]<=0)return false;
+      if(isLoneForm(f)&&shapes[i]!=="21")return false;
+      return true;
+    });
+    if(!elig.length)continue;
+    let pick=elig.filter(function(f){return f!==prev&&f!==prev2;});
+    if(!pick.length)pick=elig.filter(f=>f!==prev);
+    if(!pick.length)pick=elig;
+    pick.sort(function(a,b){
+      return (rem[b]-rem[a])||((isLoneForm(a)?1:0)-(isLoneForm(b)?1:0))||(a<b?-1:1);
+    });
+    plan[i]=pick[0];rem[pick[0]]--;prev2=prev;prev=pick[0];
+  }
+  return plan;
+}
+ 
+function rawSide(s,sc){
+  const out=[];
+  for(let i=0;i<s.ns.length;i++){
+    out.push(fmtU(s.ns[i],sc));
+    if(i<s.ops.length)out.push(s.ops[i]);
+  }
+  return out.join("");
+}
+function unfit22(q,ctx){
+  if(!(q.shape[0]===2&&q.shape[1]===2))return false;
+  const sc=q.kind==="int"?1:1000;
+  const s0=q.sides[0],s1=q.sides[1];
+  const o0=s0.ops[0],o1=s1.ops[0];
+  const fam=o=>(o==="+"||o==="−")?"a":(o==="×"||o==="÷")?"m":"";
+  if(!fam(o0)||fam(o0)!==fam(o1))return true;
+  if(o0!==o1&&!(ctx&&ctx.mixUsed<ctx.mixQuota))return true;
+  if(o0==="÷"&&q.V===sc)return true;
+  if(rawSide(s0,sc)===rawSide(s1,sc))return true;
+  return false;
+}
+ 
+function genRelated22(kind,U,ctx,R){
+  const sc=kind==="int"?1:1000;
+  const ops=opsOf(S.ops);
+  if(!ops.length)return null;
+  const LIM=kind==="int"?U:10000;
+  const vals=kind==="int"?null:decVals(S.dp);
+  const rv=()=>kind==="int"?(1+((R()*LIM)|0)):vals[(R()*vals.length)|0];
+  for(let t=0;t<120;t++){
+    const wop=(ctx.want&&t<ctx.strictT)?opOfForm(ctx.want):"";
+    const op=(wop&&ops.indexOf(wop)>=0)?wop:ops[(R()*ops.length)|0];
+    let A=null,B=null,swap=false;
+    if(op==="+"||op==="−"){
+       
+      const ks=kind==="int"?[1,2,3]:[100,200,300,500,1000];
+      const k=ks[(R()*ks.length)|0];
+      if(op==="+"){
+        const x=rv(),y=rv();
+        if(x-k<1||y+k>LIM)continue;
+        A=[x,y];B=[x-k,y+k];
+      }else{
+        const x=rv(),y=rv();
+        if(x===y)continue;
+        const hi=Math.max(x,y),lo=Math.min(x,y);
+        if(hi+k>LIM)continue;
+        A=[hi,lo];B=[hi+k,lo+k];
+      }
+      if(R()<.5){const T=A;A=B;B=T;}
+    }else if(op==="×"){
+       
+      const ss=kind==="int"?[2,3,5,10]:[2,5,10];
+      const s=ss[(R()*ss.length)|0];
+      const x=rv(),y=rv();
+      if(x===1||y===1)continue;
+      if(R()<0.22){
+        if(x===y)continue;
+        A=[x,y];B=[y,x];swap=true;
+      }else if(R()<.5){
+        if(x*s>LIM||y%s!==0)continue;
+        A=[x,y];B=[x*s,y/s];
+      }else{
+        if(y*s>LIM||x%s!==0)continue;
+        A=[x,y];B=[x/s,y*s];
+      }
+    }else{
+       
+      let a,b;
+      if(kind==="int"){
+        const divs=U>=100?DIV100:[2,3,4,5,6,7,8,9];
+        b=divs[(R()*divs.length)|0];
+        const V=2+((R()*(U-1))|0);
+        a=V*b;
+        if(a>LIM)continue;
+      }else{
+        const divs=[2000,3000,4000,5000,6000,8000,10000,20000,25000,50000,100000,100,200,250,400,500,800];
+        b=divs[(R()*divs.length)|0];
+        const V=vals[(R()*vals.length)|0];
+        if(V<2000)continue;
+        a=V*b/1000;
+        if(!Number.isInteger(a)||a<1||a>LIM)continue;
+      }
+      const ss=kind==="int"?[2,3,5,10]:[2,5,10];
+      const s=ss[(R()*ss.length)|0];
+      if(R()<.5){
+        if(a*s>LIM||b*s>LIM)continue;
+        A=[a,b];B=[a*s,b*s];
+      }else{
+        if(a%s||b%s)continue;
+        A=[a,b];B=[a/s,b/s];
+      }
+    }
+    if(!A||!B)continue;
+    if(op!=="+"&&op!=="−"&&(A[0]===1||A[1]===1||B[0]===1||B[1]===1))continue;
+    const mk=p=>({ns:[p[0],p[1]],ops:[op],bi:-1});
+    const s0=mk(A),s1=mk(B);
+    if(!swap&&canonSide(s0,sc)===canonSide(s1,sc))continue;    
+    const bs=pickBlankSide(s0,s1,(ctx.want&&t<ctx.strictT)?ctx.want:"",R);
+    const bside=bs===0?s0:s1;
+    let p;
+    const wp=(ctx.want&&t<ctx.strictT)?posOfForm(ctx.want):-1;
+    if(wp>=0&&opOfForm(ctx.want)===op)p=wp;
+    else if(ctx.rot&&(op==="−"||op==="÷")){
+      const fA=op==="−"?"求被减数":"求被除数",fB=op==="−"?"求减数":"求除数";
+      const uA=ctx.formUse[fA]||0,uB=ctx.formUse[fB]||0;
+      p=uA===uB?((R()*2)|0):(uA<uB?0:1);
+    }else p=(R()*2)|0;
+    bside.bi=p;
+    const q={kind:kind,U:kind==="int"?U:0,shape:[2,2],sides:[s0,s1],blankSide:bs,blankIdx:p,
+      s:bside.ns[p],V:0,seq:0};
+    if(!(kind==="int"?legalIntQ(q):legalDecQ(q)))continue;
+    const e=evalUnits(s0.ns,s0.ops,sc);
+    if(!e.ok)continue;
+    q.V=e.end;
+    const sol=kind==="int"?solveInt(q):solveDec(q);
+    if(sol.n!==1||sol.s!==q.s)continue;
+    if(unfit22(q,ctx))continue;
+    if(ctx.fam&&famBad(q,ctx))continue;
+    if(ctx.rot&&wantBad(q,ctx))continue;
+    if(ctx.rot&&t<ctx.strictT&&formBad(q,ctx))continue;
+    const sig=canonQ(q);
+    if(ctx.seen.has(sig))continue;
+    ctx.seen.add(sig);
+    formMark(q,ctx);
+    ctx.sideUse[bs]++;
+    ctx.catUse[p===0?"start":"end"]++;
+    for(const s of q.sides)for(const o of s.ops)ctx.opUse[o]=(ctx.opUse[o]||0)+1;
+    ctx.valUse[q.V]=(ctx.valUse[q.V]||0)+1;
+    return q;
+  }
+  return null;
+}
+ 
+function mixPairs(kind,U,V,op){
+  if(kind==="dec")return decPairs(V,op,S.dp);
+  if(U>=100)return p100pairs(V,op);
+  const P=buildPool(U,opsOf(S.ops)),out=[];
+  for(const e of (P.K[2].get(V)||[]))if(e.ops[0]===op)out.push(e.ns);
+  return out;
+}
+function genMixed22(kind,U,ctx,R){
+  if(!(ctx.mixQuota>ctx.mixUsed))return null;
+  const ops=opsOf(S.ops);
+  const fams=[];
+  if(ops.indexOf("+")>=0&&ops.indexOf("−")>=0)fams.push(["+","−"]);
+  if(ops.indexOf("×")>=0&&ops.indexOf("÷")>=0)fams.push(["×","÷"]);
+  if(!fams.length)return null;
+  const LIM=kind==="int"?U:10000;
+  for(let t=0;t<160;t++){
+    const fam=fams[(R()*fams.length)|0];
+    const add=fam[0]==="+";
+    const wop=(ctx.want&&t<ctx.strictT)?opOfForm(ctx.want):"";
+    let V;
+    if(kind==="dec"){
+      const lo=add?300:1000,hi=add?LIM:LIM/2;
+      const cand=decVals(S.dp).filter(v=>v>=lo&&v<=hi);
+      if(!cand.length)continue;
+      const nice=cand.filter(v=>v%250===0);
+      const pool=(nice.length&&R()<.85)?nice:cand;
+      V=pool[(R()*pool.length)|0];
+    }else{
+      const lo=add?3:4,hi=add?LIM:Math.floor(LIM/2);
+      if(hi<lo)continue;
+      V=lo+((R()*(hi-lo+1))|0);
+    }
+    const o0=(wop&&fam.indexOf(wop)>=0)?wop:fam[(R()*2)|0];
+    const o1=o0===fam[0]?fam[1]:fam[0];
+    const l0=mixPairs(kind,U,V,o0),l1=mixPairs(kind,U,V,o1);
+    if(!l0.length||!l1.length)continue;
+    const A=l0[(R()*l0.length)|0].slice();
+    const B=l1[(R()*l1.length)|0].slice();
+    const s0={ns:A,ops:[o0],bi:-1},s1={ns:B,ops:[o1],bi:-1};
+    const bs=pickBlankSide(s0,s1,(ctx.want&&t<ctx.strictT)?ctx.want:"",R);
+    const bside=bs===0?s0:s1;
+    let p;
+    const wp=(ctx.want&&t<ctx.strictT)?posOfForm(ctx.want):-1;
+    if(wp>=0&&opOfForm(ctx.want)===o0)p=wp;
+    else if(ctx.rot&&(o0==="−"||o0==="÷")){
+      const fA=o0==="−"?"求被减数":"求被除数",fB=o0==="−"?"求减数":"求除数";
+      const uA=ctx.formUse[fA]||0,uB=ctx.formUse[fB]||0;
+      p=uA===uB?((R()*2)|0):(uA<uB?0:1);
+    }else p=(R()*2)|0;
+    bside.bi=p;
+    const q={kind:kind,U:kind==="int"?U:0,shape:[2,2],sides:[s0,s1],blankSide:bs,blankIdx:p,
+      s:bside.ns[p],V:V,seq:0};
+    if(!(kind==="int"?legalIntQ(q):legalDecQ(q)))continue;
+    const sol=kind==="int"?solveInt(q):solveDec(q);
+    if(sol.n!==1||sol.s!==q.s)continue;
+    if(unfit22(q,ctx))continue;
+    if(ctx.fam&&famBad(q,ctx))continue;
+    if(ctx.rot&&wantBad(q,ctx))continue;
+    if(ctx.rot&&t<ctx.strictT&&formBad(q,ctx))continue;
+    const sig=canonQ(q);
+    if(ctx.seen.has(sig))continue;
+    ctx.seen.add(sig);
+    formMark(q,ctx);
+    ctx.mixUsed++;
+    ctx.sideUse[bs]++;
+    ctx.catUse[p===0?"start":"end"]++;
+    for(const s of q.sides)for(const o of s.ops)ctx.opUse[o]=(ctx.opUse[o]||0)+1;
+    ctx.valUse[q.V]=(ctx.valUse[q.V]||0)+1;
+    return q;
+  }
+  return null;
+}
+ 
+const P100={};
+function p100pairs(V,op){
+  const key="p|"+V+"|"+op;
+  if(P100[key])return P100[key];
+  const out=[];
+  if(op==="+"){
+    for(let a=1;a*2<=V;a++)out.push([a,V-a]);
+  }else if(op==="−"){
+    for(let b=1;b<=100-V;b++)out.push([V+b,b]);
+  }else if(op==="×"){
+    for(let a=2;a*a<=V;a++){
+      if(V%a)continue;
+      const b=V/a;
+      if(b<=100&&okMul100(a,b))out.push([a,b]);
+    }
+  }else{
+    for(const b of DIV100){
+      const a=V*b;
+      if(a<=100)out.push([a,b]);
+    }
+  }
+  P100[key]=out;
+  return out;
+}
+function p100triples(V,o1,o2){
+  const key="t|"+V+"|"+o1+o2;
+  if(P100[key])return P100[key];
+  const out=[];
+  const push=(a,b,c)=>{if(a>=1&&a<=100&&b>=1&&b<=100&&c>=1&&c<=100)out.push([a,b,c]);};
+  if(o1==="+"||o1==="−"){
+    if(o2==="+"||o2==="−"){
+      if(o1==="+"&&o2==="+"){
+        for(let a=1;a<=V-2;a++)for(let b=a;b<=V-a-1;b++)push(a,b,V-a-b);
+      }else if(o1==="+"&&o2==="−"){
+        for(let a=1;a<=100;a++)for(let b=1;b<=100;b++){const c=a+b-V;if(c>=1&&c<=100)push(a,b,c);}
+      }else if(o1==="−"&&o2==="+"){
+        for(let a=1;a<=100;a++)for(let b=1;b<=a;b++){const c=V-a+b;if(c>=1&&c<=100)push(a,b,c);}
+      }else{
+        for(let b=1;b<=100;b++)for(let c=1;c<=100;c++){const a=V+b+c;if(a>100)break;push(a,b,c);}
+      }
+    }else if(o2==="×"){
+      for(let b=2;b<=100;b++)for(let c=2;c<=100;c++){
+        if(!(b<=10||c<=10))continue;
+        const P=b*c;if(P>100)break;
+        push(o1==="+"?V-P:V+P,b,c);
+      }
+    }else{
+      for(const c of DIV100)for(let b=c;b<=100;b+=c){
+        const P=b/c;
+        push(o1==="+"?V-P:V+P,b,c);
+      }
+    }
+  }else if(o1==="×"){
+    for(let a=2;a<=100;a++)for(let b=2;b<=100;b++){
+      if(!okMul100(a,b))continue;
+      const W=a*b;if(W>200)break;
+      if(o2==="+"){const c=V-W;if(c>=1&&c<=100)push(a,b,c);}
+      else if(o2==="−"){const c=W-V;if(c>=1&&c<=100)push(a,b,c);}
+      else if(o2==="×"){
+        if(V%W)continue;
+        const c=V/W;
+        if(Number.isInteger(c)&&c>=2&&c<=100&&(b<=10||c<=10))push(a,b,c);
+      }else{
+        for(const c of DIV100){if(W%c===0&&W/c===V)push(a,b,c);}
+      }
+    }
+  }else{
+    for(const b of DIV100){
+      for(let W=1;W<=100;W++){
+        const a=W*b;if(a>100)break;
+        if(o2==="+"){const c=V-W;if(c>=1&&c<=100)push(a,b,c);}
+        else if(o2==="−"){const c=W-V;if(c>=1&&c<=100)push(a,b,c);}
+        else if(o2==="×"){
+          const c=V/W;
+          if(Number.isInteger(c)&&c>=2&&c<=100&&(b<=10||c<=10))push(a,b,c);
+        }else{
+          const c=W/V;
+          if(Number.isInteger(c)&&DIV100.indexOf(c)>=0)push(a,b,c);
+        }
+      }
+    }
+  }
+  P100[key]=out;
+  return out;
+}
+function genIntOne100(shape,ctx,R){
+  const ops=opsOf(S.ops);
+  if(!ops.length)return null;
+  if(shape[0]===2&&shape[1]===2){
+    {const q=genMixed22("int",100,ctx,R);if(q)return q;}
+    for(let t=0;t<2;t++){const q=genRelated22("int",100,ctx,R);if(q)return q;}
+  }
+  const orient=[[shape[0],shape[1]]];
+  if(shape[0]!==shape[1])orient.push([shape[1],shape[0]]);
+  for(let t=0;t<90;t++){
+    let o=orient[(R()*orient.length)|0];
+    if(o[0]===1&&ctx.lone>=Math.max(1,Math.floor(ctx.nQ*.32))){
+      const o2=orient.filter(x=>x[0]!==1)[0];
+      if(o2)o=o2;
+    }
+    if(ctx.want&&t<ctx.strictT){
+      if(isLoneForm(ctx.want)&&o[0]!==1)continue;
+      if(!isLoneForm(ctx.want)&&o[0]===1)continue;
+    }
+    const V=10+((R()*91)|0);
+    const exprFor=(len)=>{
+      if(len===1)return {ns:[V],ops:[],bi:-1};
+      if(len===2){
+        const cands=ops.filter(op=>p100pairs(V,op).length);
+        if(!cands.length)return null;
+        const op=cands[(R()*cands.length)|0];
+        const l=p100pairs(V,op);
+        const ex=l[(R()*l.length)|0].slice();
+        if((op==="+"||op==="×")&&R()<0.5)ex.reverse();
+        return {ns:ex,ops:[op],bi:-1};
+      }
+      const cands=[];
+      for(const o1 of ops)for(const o2 of ops)if(p100triples(V,o1,o2).length)cands.push([o1,o2]);
+      if(!cands.length)return null;
+      const pr=cands[(R()*cands.length)|0];
+      const l=p100triples(V,pr[0],pr[1]);
+      return {ns:l[(R()*l.length)|0].slice(),ops:pr.slice(),bi:-1};
+    };
+    const s0=exprFor(o[0]),s1=exprFor(o[1]);
+    if(!s0||!s1)continue;
+    if(canonSide(s0,1)===canonSide(s1,1))continue;
+    const bs=pickBlankSide(s0,s1,(ctx.want&&t<ctx.strictT)?ctx.want:"",R);
+    const bside=bs===0?s0:s1;
+    const p=(R()*bside.ns.length)|0;
+    bside.bi=p;
+    const q={kind:"int",U:100,shape:[shape[0],shape[1]],sides:[s0,s1],blankSide:bs,blankIdx:p,
+      s:bside.ns[p],V:V,seq:0};
+    if(!legalIntQ(q))continue;
+    const sol=solveInt(q);
+    if(sol.n!==1||sol.s!==q.s)continue;
+    if(unfit22(q,ctx))continue;
+    if(ctx.fam&&famBad(q,ctx))continue;
+    if(ctx.rot&&wantBad(q,ctx))continue;
+    if(ctx.rot&&t<ctx.strictT&&formBad(q,ctx))continue;
+    const sig=canonQ(q);
+    if(ctx.seen.has(sig))continue;
+    ctx.seen.add(sig);
+    formMark(q,ctx);
+    if(shape[0]===2&&shape[1]===2&&s0.ops[0]!==s1.ops[0])ctx.mixUsed++;
+    if(bside.ns.length===1)ctx.lone++;
+    ctx.sideUse[bs]++;
+    const cat=bside.ns.length===1?"one":(p===0?"start":(p===bside.ns.length-1?"end":"mid"));
+    ctx.catUse[cat]++;
+    for(const s of q.sides)for(const op of s.ops)ctx.opUse[op]=(ctx.opUse[op]||0)+1;
+    ctx.valUse[V]=(ctx.valUse[V]||0)+1;
+    return q;
+  }
+  return null;
+}
+ 
+function genIntOne(shape,U,ctx,R,wide){
+  if(U>=100)return genIntOne100(shape,ctx,R);
+  const ops=opsOf(S.ops);
+  if(!ops.length)return null;
+  if(shape[0]===2&&shape[1]===2){
+    {const q=genMixed22("int",U,ctx,R);if(q)return q;}
+    for(let t=0;t<2;t++){const q=genRelated22("int",U,ctx,R);if(q)return q;}
+  }
+  const P=buildPool(U,ops);
+  const orient=[{mB:shape[0],mK:shape[1]}];
+  if(shape[0]!==shape[1])orient.push({mB:shape[1],mK:shape[0]});
+  for(let t=0;t<90;t++){
+    let o=orient[(R()*orient.length)|0];
+    if(o.mB===1&&ctx.lone>=Math.max(1,Math.floor(ctx.nQ*.32))){
+      o=orient.filter(x=>x.mB!==1)[0]||o;
+    }
+    if(ctx.want&&t<ctx.strictT){
+      if(isLoneForm(ctx.want)&&o.mB!==1)continue;
+      if(!isLoneForm(ctx.want)&&o.mB===1)continue;
+    }
+    const mB=o.mB,mK=o.mK;
+    if(!P.B[mB]||!P.K[mK])continue;
+    let p;
+    if(mB===1)p=0;
+    else{
+      const cats=mB===2?["start","end"]:["start","mid","end"];
+      const min=Math.min.apply(null,cats.map(c=>ctx.catUse[c]));
+      const low=cats.filter(c=>ctx.catUse[c]===min);
+      p=cats.indexOf(low[(R()*low.length)|0]);
+    }
+    const got=tryOne(P,mB,mK,p,ctx,R,wide);
+    if(!got)continue;
+    const sides=[null,null];
+    const bs=R()<0.5?0:1;
+    sides[bs]={ns:got.be.ns.slice(),ops:got.be.ops.slice(),bi:p};
+    sides[1-bs]={ns:got.ke.ns.slice(),ops:got.ke.ops.slice(),bi:-1};
+    const q={kind:"int",U:U,shape:[shape[0],shape[1]],sides:sides,blankSide:bs,blankIdx:p,
+      s:got.be.s,V:got.V,seq:0};
+    if(!legalIntQ(q))continue;
+    const sol=solveInt(q);
+    if(sol.n!==1||sol.s!==q.s)continue;
+    if(unfit22(q,ctx))continue;
+    if(ctx.fam&&famBad(q,ctx))continue;
+    if(ctx.rot&&wantBad(q,ctx))continue;
+    if(ctx.rot&&t<ctx.strictT&&formBad(q,ctx))continue;
+    const sig=canonQ(q);
+    if(ctx.seen.has(sig))continue;
+    ctx.seen.add(sig);
+    formMark(q,ctx);
+    if(shape[0]===2&&shape[1]===2&&sides[0].ops[0]!==sides[1].ops[0])ctx.mixUsed++;
+    if(mB===1&&mK>1)ctx.lone++;
+    ctx.sideUse[bs]++;
+    const cat=mB===1?"one":(p===0?"start":(p===mB-1?"end":"mid"));
+    ctx.catUse[cat]++;
+    for(const o2 of sides[0].ops.concat(sides[1].ops))ctx.opUse[o2]=(ctx.opUse[o2]||0)+1;
+    ctx.valUse[got.V]=(ctx.valUse[got.V]||0)+1;
+    return q;
+  }
+  return null;
+}
+ 
+const DEC_PAIR={},DEC_TRIP={},DEC_CP={};
+function decPairs(V,op,mask){
+  const key=V+"|"+op+"|"+mask;
+  if(DEC_PAIR[key])return DEC_PAIR[key];
+  const vals=decVals(mask),set=new Set(vals),out=[];
+  if(op==="+"){
+    for(const a of vals){const b=V-a;if(b>0&&set.has(b)&&a<=b)out.push([a,b]);}
+  }else if(op==="−"){
+    for(const b of vals){const a=V+b;if(a<=10000&&set.has(a))out.push([a,b]);}
+  }else if(op==="×"){
+    const n=V*1000;
+    for(const a of vals){
+      if(n%a)continue;
+      const b=n/a;
+      if(b>0&&set.has(b)&&easyMul(a,b)&&a<=b)out.push([a,b]);
+    }
+  }else if(op==="÷"){
+    for(const b of vals){
+      if(!easyDiv(b,false))continue;
+      const a=V*b/1000;
+      if(Number.isInteger(a)&&a>0&&a<=10000&&set.has(a)&&a!==b)out.push([a,b]);
+    }
+  }
+  DEC_PAIR[key]=(op==="+"||op==="×")?decTrim(out):out;
+  return DEC_PAIR[key];
+}
+function decTriples(V,op,mask){
+  const key=V+"|"+op+"|"+mask;
+  if(DEC_TRIP[key])return DEC_TRIP[key];
+  const vals=decVals(mask),set=new Set(vals),out=[];
+  const push=(a,b,c)=>{
+    const e=evalUnits([a,b,c],[op,op],1000);
+    if(e.ok&&e.end===V)out.push([a,b,c]);
+  };
+  if(op==="+"){
+    for(let i=0;i<vals.length;i++){
+      const a=vals[i];
+      for(let j=i;j<vals.length;j++){
+        const b=vals[j],c=V-a-b;
+        if(c>=b&&set.has(c))push(a,b,c);
+      }
+    }
+  }else if(op==="−"){
+    for(const b of vals){
+      for(const c of vals){
+        const a=V+b+c;
+        if(a<=10000&&set.has(a))push(a,b,c);
+      }
+      if(out.length>160)break;
+    }
+  }else if(op==="×"){
+    const n=V*1e6;
+    for(const a of vals){
+      if(decPlacesU(a,1000)>2)continue;
+      for(const b of vals){
+        if(decPlacesU(b,1000)>2)continue;
+        const ab=a*b;
+        if(n%ab)continue;
+        const c=n/ab;
+        if(c>0&&set.has(c)&&easyMul(a,b)&&easyMul(b,c)&&a<=b&&b<=c)push(a,b,c);
+      }
+    }
+  }else if(op==="÷"){
+    for(const b of vals){
+      if(!easyDiv(b,false))continue;
+      for(const c of vals){
+        if(!easyDiv(c,false))continue;
+        const a=V*b*c/1e6;
+        if(Number.isInteger(a)&&a>0&&a<=10000&&set.has(a))push(a,b,c);
+      }
+    }
+  }
+  DEC_TRIP[key]=decTrim(out).slice(0,200);
+  return DEC_TRIP[key];
+}
+function genDecOne(shape,ctx,R){
+  const ops=opsOf(S.ops);
+  if(!ops.length)return null;
+  if(shape[0]===2&&shape[1]===2){
+    {const q=genMixed22("dec",0,ctx,R);if(q)return q;}
+    for(let t=0;t<2;t++){const q=genRelated22("dec",0,ctx,R);if(q)return q;}
+  }
+  const vals=decVals(S.dp);
+  const orient=[{l0:shape[0],l1:shape[1]}];
+  if(shape[0]!==shape[1])orient.push({l0:shape[1],l1:shape[0]});
+   
+  const niceV=[],restV=[];
+  vals.forEach(v=>{(v%250===0?niceV:restV).push(v);});
+  const Vlist=shuffle(niceV,R).concat(shuffle(restV,R));
+  for(let vi=0;vi<Vlist.length&&vi<50;vi++){
+    const V=Vlist[vi];
+    if(V>10000)continue;
+    let ok=true;
+    for(const ll of new Set([shape[0],shape[1]])){
+      if(ll===1)continue;
+      const has=ops.some(op=>ll===2?decPairs(V,op,S.dp).length:decTriples(V,op,S.dp).length);
+      if(!has){ok=false;break;}
+    }
+    if(!ok)continue;
+    for(let t=0;t<14;t++){
+      const o=orient[(R()*orient.length)|0];
+      const listFor=(op,len)=>len===2?decPairs(V,op,S.dp):decTriples(V,op,S.dp);
+      const exprFor=(len)=>{
+        if(len===1)return {ns:[V],ops:[],bi:-1};
+        const cands=ops.filter(op=>listFor(op,len).length);
+        if(!cands.length)return null;
+        const op=cands[(R()*cands.length)|0];
+        const list=listFor(op,len);
+        const ex=list[(R()*list.length)|0];
+        return {ns:ex.slice(),ops:Array(len-1).fill(op),bi:-1};
+      };
+      const s0=exprFor(o.l0),s1=exprFor(o.l1);
+      if(!s0||!s1)continue;
+      if(canonSide(s0,1000)===canonSide(s1,1000))continue;
+      const bs=pickBlankSide(s0,s1,(ctx.want&&t<ctx.strictT2)?ctx.want:"",R);
+      const bside=bs===0?s0:s1;
+      const p=(R()*bside.ns.length)|0;
+      bside.bi=p;
+      const q={kind:"dec",shape:[shape[0],shape[1]],sides:[s0,s1],blankSide:bs,blankIdx:p,
+        s:bside.ns[p],V:V,seq:0};
+      if(!legalDecQ(q))continue;
+      const sol=solveDec(q);
+      if(sol.n!==1||sol.s!==q.s)continue;
+      if(unfit22(q,ctx))continue;
+      if(ctx.fam&&famBad(q,ctx))continue;
+      if(ctx.rot&&wantBad(q,ctx))continue;
+      if(ctx.rot&&t<ctx.strictT2&&formBad(q,ctx))continue;
+      const sig=canonQ(q);
+      if(ctx.seen.has(sig))continue;
+      ctx.seen.add(sig);
+      formMark(q,ctx);
+      if(shape[0]===2&&shape[1]===2&&s0.ops[0]!==s1.ops[0])ctx.mixUsed++;
+      ctx.lone+=bside.ns.length===1?1:0;
+      ctx.sideUse[bs]++;
+      const cat=bside.ns.length===1?"one":(p===0?"start":(p===bside.ns.length-1?"end":"mid"));
+      ctx.catUse[cat]++;
+      for(const s of q.sides)for(const op of s.ops)ctx.opUse[op]=(ctx.opUse[op]||0)+1;
+      ctx.valUse[V]=(ctx.valUse[V]||0)+1;
+      return q;
+    }
+  }
+  return null;
+}
+ 
+function intChainPairs(V,op,U){
+  const out=[];
+  const big=U>=100;
+  const step=big?5:1,lo=big?5:1;
+  if(op==="+"){
+    for(let a=lo;a<=U;a+=step){const b=V-a;if(b>=a&&b<=U&&b%step===0)out.push([a,b]);}
+  }else if(op==="−"){
+    for(let b=lo;b<=U;b+=step){const a=V+b;if(a<=U&&a%step===0)out.push([a,b]);}
+  }else if(op==="×"){
+    for(let a=2;a<=20;a++){if(V%a===0){const b=V/a;if(b>=a&&b<=20)out.push([a,b]);}}
+  }else if(op==="÷"){
+    for(const b of [2,3,4,5,6,8,10,12,20]){const a=V*b;if(a<=100)out.push([a,b]);}
+  }
+  return out;
+}
+function intChainVs(op,U){
+  const out=[];
+  if(op==="+"){
+    if(U>=100){for(let V=30;V<=100;V+=10)if(intChainPairs(V,op,U).length>=3)out.push(V);}
+    else for(let V=6;V<=U;V++)if(intChainPairs(V,op,U).length>=3)out.push(V);
+  }else if(op==="−"){
+    if(U>=100){for(let V=20;V<=90;V+=10)if(intChainPairs(V,op,U).length>=3)out.push(V);}
+    else for(let V=1;V<=U-3;V++)if(intChainPairs(V,op,U).length>=3)out.push(V);
+  }else if(op==="×"){
+    [24,30,36,40,48,60].forEach(V=>{if(intChainPairs(V,op,U).length>=3)out.push(V);});
+  }else if(op==="÷"){
+    const hi=U>=100?16:9;
+    for(let V=2;V<=hi;V++)if(intChainPairs(V,op,U).length>=3)out.push(V);
+  }
+  return out;
+}
+function decChainPairs(V,op,mask){
+  const key=V+"|"+op+"|"+mask;
+  if(DEC_CP[key])return DEC_CP[key];
+  const vals=decVals(mask),set=new Set(vals),out=[];
+  if(op==="+"){
+    for(const a of vals){const b=V-a;if(b>0&&set.has(b)&&a<=b)out.push([a,b]);}
+  }else if(op==="−"){
+    for(const b of vals){const a=V+b;if(a<=10000&&set.has(a))out.push([a,b]);}
+  }else if(op==="×"){
+    for(let b=2000;b<=9000;b+=1000){
+      const a=V*1000/b;
+      if(Number.isInteger(a)&&a>0&&set.has(a))out.push([a,b]);
+    }
+  }else if(op==="÷"){
+    const ds=[2000,3000,4000,5000,6000,7000,8000,9000,10000,20000,500,250,100,200];
+    for(const b of ds){
+      const a=V*b/1000;
+      if(Number.isInteger(a)&&a>0&&a<=20000&&decPlacesU(a,1000)<=3)out.push([a,b]);
+    }
+  }
+  DEC_CP[key]=out;
+  return out;
+}
+function decChainVs(op,mask){
+  const out=[],vals=decVals(mask);
+  if(op==="+"||op==="−"){
+    for(const V of vals)if(decChainPairs(V,op,mask).length>=3)out.push(V);
+  }else if(op==="×"){
+    [1000,600,800,1200,1800,2400,3000,4500,6000].forEach(V=>{
+      if(decChainPairs(V,op,mask).length>=3)out.push(V);
+    });
+  }else if(op==="÷"){
+    for(const V of vals)if(V>=2000&&decChainPairs(V,op,mask).length>=3)out.push(V);
+  }
+  return out;
+}
+function chainSig(q){
+  const sc=q.kind==="int"?1:1000;
+  return q.exprs.map(e=>e.ns.map(n=>fmtU(n,sc)).join(e.ops[0])).join("＝");
+}
+function legalChain(q){
+  const opsSel=opsOf(S.ops),sc=q.kind==="int"?1:1000;
+  if(q.exprs.length!==3)return false;
+  if(q.exprs[0].bi>=0)return false;
+  let dechy=0;
+  for(let i=0;i<3;i++){
+    const e=q.exprs[i];
+    if(i>0&&!(e.bi>=0&&e.bi<e.ns.length))return false;
+    const t=evalUnits(e.ns,e.ops,sc);
+    if(!t.ok||t.end!==q.V)return false;
+    if(opsSel.indexOf(e.ops[0])<0)return false;
+    if(q.kind==="int"){
+      if(e.ops[0]==="×"&&!(e.ns[0]>=2&&e.ns[0]<=20&&e.ns[1]>=2&&e.ns[1]<=20))return false;
+      if(e.ops[0]==="÷"&&!(e.ns[1]>=2&&e.ns[1]<=20&&e.ns[0]>=1&&e.ns[0]<=100))return false;
+    }else{
+      for(let j=0;j<2;j++){
+        const n=e.ns[j];
+        if(i===0||j!==e.bi){if(!(n>0&&n<=100000))return false;}
+        if(decPlacesU(n,1000)>0)dechy++;
+      }
+      if(e.ops[0]==="×"&&!easyMul(e.ns[0],e.ns[1]))return false;
+      if(e.ops[0]==="÷"&&!easyDiv(e.ns[1],true))return false;
+    }
+  }
+  if(q.kind==="dec"&&dechy===0)return false;
+  return true;
+}
+ 
+function pickChainTriple(pairs,op,sc,R){
+  const byFirst=(op==="+"||op==="×");
+  const arr=pairs.slice().sort((p,q)=>byFirst?p[0]-q[0]:p[1]-q[1]);
+  const wins=[];
+  const cap=op==="×"?1:(sc===1000?1000:5);
+  for(let i=0;i+2<arr.length;i++){
+    const k1=byFirst?arr[i][0]:arr[i][1];
+    const k2=byFirst?arr[i+1][0]:arr[i+1][1];
+    const k3=byFirst?arr[i+2][0]:arr[i+2][1];
+    const s1=k2-k1,s2=k3-k2;
+    if(s1>0&&s1===s2&&s1<=cap)wins.push([arr[i],arr[i+1],arr[i+2]]);
+  }
+  if(wins.length)return wins[(R()*wins.length)|0];
+  if(op==="×")return shuffle(pairs.slice(),R).slice(0,3);    
+  return null;
+}
+function genChain(kind,U,ctx,R){
+  const ops=opsOf(S.ops);
+  if(!ops.length)return null;
+  const opOrder=shuffle(ops.slice(),R);
+  for(const op of opOrder){
+    let Vs=[],pairsFor=null;
+    if(kind==="int"){
+      Vs=intChainVs(op,U);
+      pairsFor=V=>intChainPairs(V,op,U);
+    }else{
+      Vs=decChainVs(op,S.dp);
+      pairsFor=V=>decChainPairs(V,op,S.dp);
+    }
+    if(!Vs.length)continue;
+    shuffle(Vs,R);
+    for(let vi=0;vi<Math.min(Vs.length,20);vi++){
+      const V=Vs[vi],pairs=pairsFor(V);
+      if(pairs.length<3)continue;
+      const picks=pickChainTriple(pairs,op,kind==="int"?1:1000,R);
+      if(!picks)continue;
+      const exprs=[];
+      const answers=[];
+      for(let i=0;i<3;i++){
+        const [a,b]=picks[i];
+        const e={ns:[a,b],ops:[op],bi:-1};
+        if(i>0){
+          const p=R()<0.5?0:1;
+          e.bi=p;answers.push({ei:i,p:p,s:e.ns[p]});
+        }
+        exprs.push(e);
+      }
+      const q={kind:kind,U:U,shape:"chain",chain:true,exprs:exprs,answers:answers,V:V,seq:0};
+      if(!legalChain(q))continue;
+      const sig=chainSig(q);
+      if(ctx.seen.has(sig))continue;
+      ctx.seen.add(sig);
+      ctx.opUse[op]=(ctx.opUse[op]||0)+1;
+      ctx.valUse[V]=(ctx.valUse[V]||0)+1;
+      return q;
+    }
+  }
+  return null;
+}
+ 
+function shapePair(k){return k==="21"?[2,1]:k==="22"?[2,2]:[2,3];}
+function splitNon(N,nonSel,step){
+   
+  const tot=nonSel.reduce((s,k)=>s+SHW[k],0);
+  const raw=nonSel.map(k=>N*SHW[k]/tot);
+  const base=raw.map(v=>Math.max(step,Math.round(v/step)*step));
+  let sum=base.reduce((a,b)=>a+b,0);
+  while(sum!==N){
+    if(sum<N){
+      let bi=0;
+      for(let i=1;i<base.length;i++)if(raw[i]>raw[bi])bi=i;
+      base[bi]+=step;sum+=step;
+    }else{
+      const cand=base.map((v,i)=>i).filter(i=>base[i]-step>=step);
+      if(!cand.length)break;
+      let bi=cand[0];
+      for(const i of cand)if(base[i]>base[bi]||(base[i]===base[bi]&&raw[i]<raw[bi]))bi=i;
+      base[bi]-=step;sum-=step;
+    }
+  }
+  const out={};nonSel.forEach((k,i)=>{out[k]=base[i];});
+  return out;
+}
+function allocShapes(nQ,vol){
+  const sel=selShapes();
+  const out={};
+  sel.forEach(k=>{out[k]=0;});
+  const hasCh=sel.indexOf("chain")>=0;
+  const nonSel=sel.filter(k=>k!=="chain");
+  if(!nonSel.length){out.chain=nQ;return out;}
+   
+  const nCh=hasCh?(vol==="two"?2:4):0;
+  out.chain=nCh;
+  const N=nQ-nCh;
+  const full=nonSel.length===3&&hasCh&&nQ===(vol==="two"?10:22);
+  const f=full?(vol==="two"?{21:4,22:2,23:2}:{21:9,22:6,23:3}):splitNon(N,nonSel,vol==="two"?2:3);
+  nonSel.forEach(k=>{out[k]=f[k]||0;});
+  return out;
+}
+function allocKinds(nQ,R){
+  const us=intUs();
+  let decN=0;
+  if(hasDec())decN=us.length?Math.round(nQ/2):nQ;
+  const intN=nQ-decN;
+  const arr=[];
+  if(us.length&&intN>0){
+    const base=Math.floor(intN/us.length);
+    let rem=intN-base*us.length;
+    us.forEach((U,i)=>{
+      const k=base+(i<rem?1:0);
+      for(let j=0;j<k;j++)arr.push({kind:"int",U:U});
+    });
+  }
+  for(let i=0;i<decN;i++)arr.push({kind:"dec",U:0});
+  return shuffle(arr,R);
+}
+function autoCount(fieldH,vol){
+  
+
+  const sel=selShapes();
+  const hasCh=sel.indexOf("chain")>=0;
+  const nonSel=sel.filter(s=>s!=="chain");
+  if(!nonSel.length)return hasCh?(vol==="two"?7:22):0;
+  if(vol==="two")return 10;
+  if(hasCh)return 22;
+  if(nonSel.length===1&&nonSel[0]==="23")return 21;
+  return 24;
+}
+let LAST=null;
+function buildQuestions(nQ,seed,vol,mixQuota){
+  const R=rng(seed);
+  const ctx={seen:new Set(),opUse:{},valUse:{},lone:0,mixQuota:mixQuota||0,mixUsed:0,
+    catUse:{one:0,start:0,mid:0,end:0},sideUse:{0:0,1:0},nQ:nQ,
+    rot:S.rot!==false,formUse:{},prevForm:"",cap:{},forms:[],strictT:60,strictT2:8,
+    want:"",loneShare:S.loneShare,fam:{},famOp:{},formWin:[],famOn:S.fam!==false,famSoft:S.fam!==false,relax:0,relax2:0};
+  const sc=allocShapes(nQ,vol);
+  applyFormCap(ctx,sc,nQ);
+  const kinds=allocKinds(nQ,R);
+   
+  const shapes=[];
+  ["21","22","23","chain"].forEach(k=>{for(let i=0;i<(sc[k]||0);i++)shapes.push(k);});
+  const plan=(ctx.rot&&S.plan!==false)?formPlan(shapes,ctx):{};
+  const qs=[];
+  const miss=[];    
+  let sub21=0;
+  for(let i=0;i<nQ;i++){
+    const sh=shapes[i]||"21",kd=kinds[i]||{kind:"int",U:10};
+    ctx.want=sh==="chain"?"":(plan[i]||"");
+    let q=null;
+    for(let t=0;t<40&&!q;t++){
+      if(ctx.want&&t>=6)ctx.want="";    
+      if(sh==="chain")q=genChain(kd.kind,kd.U,ctx,R);
+      else q=kd.kind==="dec"?genDecOne(shapePair(sh),ctx,R):genIntOne(shapePair(sh),kd.U,ctx,R);
+    }
+    if(!q){
+      for(let t=0;t<24&&!q;t++)q=kd.kind==="dec"?genDecOne([2,1],ctx,R):genIntOne([2,1],kd.U,ctx,R);
+      if(q&&sh!=="21")sub21++;
+    }
+    if(!q){
+      
+
+
+      const gen=()=>kd.kind==="dec"?genDecOne(shapePair(sh),ctx,R):genIntOne(shapePair(sh),kd.U,ctx,R);
+      ctx.want="";
+      ctx.famSoft=false;
+      for(let t=0;t<40&&!q;t++)q=gen();
+      if(q)ctx.relax++;
+      if(!q){
+        ctx.famOn=false;
+        for(let t=0;t<40&&!q;t++)q=gen();
+        ctx.famOn=S.fam!==false;
+        if(q)ctx.relax2++;
+      }
+      ctx.famSoft=S.fam!==false;
+    }
+    if(q)qs.push(q);
+    else miss.push(kd);
+  }
+  const missN0=miss.length;
+  ctx.want="";
+  
+
+  let ctx2=null;
+  if(qs.length<nQ){
+    const mkCtx2=()=>({seen:ctx.seen,opUse:{},valUse:{},lone:0,mixQuota:0,mixUsed:0,
+      catUse:{one:0,start:0,mid:0,end:0},sideUse:{0:0,1:0},nQ:200,
+      rot:false,formUse:{},prevForm:"",cap:ctx.cap,forms:ctx.forms,strictT:0,strictT2:0,
+      want:"",loneShare:ctx.loneShare,fam:ctx.fam,famOp:ctx.famOp,formWin:[],famOn:S.fam!==false,famSoft:S.fam!==false});
+    ctx2=mkCtx2();
+    let guard=0,stall=0;
+    while(qs.length<nQ&&guard++<40){
+      const kd=miss.shift()||kinds[qs.length]||{kind:"int",U:10};
+      const q=kd.kind==="dec"?genDecOne([2,1],ctx2,R):genIntOne([2,1],kd.U,ctx2,R,true);
+      if(q){q.fill21=true;qs.push(q);sub21++;stall=0;}
+      
+
+      else{
+        ctx2=mkCtx2();stall++;
+        if(stall>=3)ctx2.famSoft=false;
+        if(stall>=6)ctx2.famOn=false;
+      }
+    }
+  }
+   
+  if(sub21){
+    const per=vol==="two"?2:3;
+    let nonN=qs.filter(q=>!q.chain).length;
+    while(nonN%per!==0&&qs.length&&qs[qs.length-1].fill21){
+      qs.pop();sub21--;nonN--;
+    }
+  }
+  const non=qs.filter(q=>q.shape!=="chain"),chains=qs.filter(q=>q.shape==="chain");
+   
+  const rk=s=>s.chain?9:Number(String(s.shape[0])+String(s.shape[1]));
+  non.sort((a,b)=>rk(a)-rk(b));
+  const all=non.concat(chains);
+  if(S.rot!==false)rotateForms(all,R);
+  all.forEach((q,i)=>{q.seq=i+1;});
+  const note=[];
+  const info=[];    
+  if(qs.length<nQ)note.push("题池只够 "+qs.length+" 题（点了 "+nQ+"，按整行出题）"+(sub21?"，其中 2对1 补 "+sub21+" 道":""));
+  const got={21:0,22:0,23:0,chain:0};
+  all.forEach(q=>{const k=q.chain?"chain":String(q.shape[0])+String(q.shape[1]);got[k]++;});
+  for(const k of selShapes())if(got[k]<sc[k])note.push(SHNAME[k]+" "+got[k]+"/"+sc[k]);
+   
+  const foSeen={},foN=non.filter(q=>{const k=famOpKey(q);if(!k)return false;
+    if(foSeen[k])return true;foSeen[k]=1;return false;}).length;
+  if(foN)info.push("同组数换姿势重演 "+foN+" 题（只勾一种运算时题池只够这些）");
+   
+  LAST={qs:all,non:non,chains:chains,alloc:sc,got:got,note:note,info:info,seed:seed,vol:vol,plan:plan};
+  return LAST;
+}
+ 
+function metaHtml(){
+  return S.lang==="en"
+    ?'Name: ________　ID: ________<br>Date: ________　Time: ________'
+    :'姓名：________　学号：________<br>日期：________　用时：________'; /* 审查例外：卷面空白字段名，纸上只有下划线 */
+}
+function ruleHtml(){
+  const tag=L("怎么玩","How to play");
+  const txt=L("请在方框中填入适当的数，让天平实现平衡（让等式成立）。",
+    "Write a number in each box so the balance levels — the equation is true.");
+  const first=["add","sub","mul","div"].filter(k=>S.ops.has(k))[0]||"add";
+  const EX={add:["2 ＋ 3 ＝ ","2 + 3 = ",5],sub:["7 − 2 ＝ ","7 − 2 = ",5],
+    mul:["2 × 3 ＝ ","2 × 3 = ",6],div:["8 ÷ 2 ＝ ","8 ÷ 2 = ",4]}[first];
+  const diag='<span class="diag">'+(S.lang==="en"?EX[1]:EX[0])
+    +'<b>'+EX[2]+'</b><span class="ok">✓</span></span>';
+  return '<div class="rulebar"><span class="tag">'+tag+'</span>'+txt+diag+'</div>';
+}
+function footHtml(vol,idx,count,seed,data){
+  const en=S.lang==="en";
+  const left=vol==="two"
+    ?(en?"Sheet "+idx+" · "+count+" questions":"第 "+idx+" 卷 · 共 "+count+" 题")
+    :(en?"Page "+idx+" · "+count+" questions":"第 "+idx+" 页 · 共 "+count+" 题");
+  const right=(en?"seed ":"种子 ")+seed;
+  return '<div class="ft"><span>'+left+'</span><span class="sp">'+right+'</span></div>';
+}
+function cutHtml(){
+  return '<div class="cut"><span>'
+    +L("✂ 沿虚线裁开 · 左右各一卷","✂ Cut along the dashed line · one sheet each side")
+    +'</span></div>';
+}
+function opHtml(op){return '<span class="op">'+op+'</span>';}
+function numHtml(n,sc){return '<span class="num">'+fmtU(n,sc)+'</span>';}
+function boxHtml(ans,sc){
+  return ans==null?'<span class="box"></span>'
+    :'<span class="box filled">'+fmtU(ans,sc)+'</span>';
+}
+function sideHtml(s,sc,showAns){
+  let h="";
+  for(let i=0;i<s.ns.length;i++){
+    if(i)h+=opHtml(s.ops[i-1]);
+    h+=i===s.bi?boxHtml(showAns?s.ns[i]:null,sc):numHtml(s.ns[i],sc);
+  }
+  return h;
+}
+function qbHtml(sides,sc,showAns){
+  return '<div class="qb"><div class="eqline">'
+    +'<div class="half l">'+sideHtml(sides[0],sc,showAns)+'</div><div></div>'
+    +'<div class="half r">'+sideHtml(sides[1],sc,showAns)+'</div></div>'
+    +'<span class="beam"></span>'
+    +'<svg class="tri" viewBox="0 0 160 80" preserveAspectRatio="none"><path d="M80 2 L158 78 L2 78 Z"/><rect x="52" y="39" width="56" height="10"/><rect x="52" y="60" width="56" height="10"/></svg>'
+    +'</div>';
+}
+function cellHtml(q){
+  const sc=q.kind==="int"?1:1000;
+  return '<div class="qcell"><span class="qn">'+q.seq+'</span>'+qbHtml(q.sides,sc,false)+'</div>';
+}
+function rowHtml(qs,per){
+  let h='<div class="row r'+(per===2?2:3)+'"'+(qs.some(q=>q.kind==="dec")?' data-dec="1"':'')+'>';
+  for(const q of qs)h+=cellHtml(q);
+  return h+'</div>';
+}
+function chainHtml(q,mini){
+  const sc=q.kind==="int"?1:1000;
+  let h='<div class="chain'+(mini?' mini':'')+'"'+(q.kind==="dec"?' data-dec="1"':'')+'><span class="qn">'+q.seq+'</span><div class="cwrap"><div class="ceqline">';
+  q.exprs.forEach((e,i)=>{
+    if(i)h+='<div></div>';
+    h+='<div class="chalf">';
+    for(let j=0;j<e.ns.length;j++){
+      if(j)h+=opHtml(e.ops[j-1]);
+      h+=j===e.bi?boxHtml(null,sc):numHtml(e.ns[j],sc);
+    }
+    h+='</div>';
+  });
+  h+='</div><span class="cbeam l"></span><span class="cbeam r"></span>'
+    +'<svg class="ctri a" viewBox="0 0 160 80" preserveAspectRatio="none"><path d="M80 2 L158 78 L2 78 Z"/><rect x="52" y="39" width="56" height="10"/><rect x="52" y="60" width="56" height="10"/></svg>'
+    +'<svg class="ctri b" viewBox="0 0 160 80" preserveAspectRatio="none"><path d="M80 2 L158 78 L2 78 Z"/><rect x="52" y="39" width="56" height="10"/><rect x="52" y="60" width="56" height="10"/></svg>'
+    +'</div></div>';
+  return h;
+}
+function sheetHtml(vol,idx,data,fieldH){
+  const rows=[];
+  const per=vol==="two"?2:3;
+  for(let i=0;i<data.non.length;i+=per)rows.push({t:"q",qs:data.non.slice(i,i+per)});
+  if(vol==="two"){
+    data.chains.forEach(q=>rows.push({t:"c",qs:[q]}));
+  }else{
+    for(let i=0;i<data.chains.length;i+=2)rows.push({t:"c",qs:data.chains.slice(i,i+2)});
+  }
+  const nCh=rows.filter(r=>r.t==="c").length,nQr=rows.length-nCh;
+  let slot=fieldH>0?fieldH/Math.max(1,rows.length):18.4;
+  let chSlot=slot;
+   
+  if(vol==="two"&&nCh&&nQr&&slot<17.7){chSlot=17.7;slot=(fieldH-nCh*chSlot)/nQr;}
+  let body="";
+  for(const r of rows){
+    const hh=r.t==="c"?chSlot:slot;
+    body+='<div class="qrow" style="height:'+hh.toFixed(3)+'mm">';
+    if(r.t==="q")body+=rowHtml(r.qs,per);
+    else if(r.qs.length===2)body+='<div class="chain2row">'+r.qs.map(q=>chainHtml(q,true)).join('')+'</div>';
+    else body+=chainHtml(r.qs[0],false);
+    body+='</div>';
+  }
+  return '<div class="sheet'+(vol==="two"?" two":"")+'">'
+    +(S.hdr?'<div class="hd"><div class="hdt"><div class="ttl">'+L("数秤平平","Number Balance")+'</div>'
+    +'<div class="sub">'+L("让天平两端相等","Make both sides equal")+'</div></div>'
+    +'<div class="meta">'+metaHtml()+'</div></div>':'')
+    +(S.rule?ruleHtml():'')
+    +'<div class="field">'+body+'</div>'
+    +footHtml(vol,idx,data.qs.length,data.seed,data)
+    +'</div>';
+}
+function renderShell(vol){
+  const dummy={qs:[],non:[],chains:[],seed:S.seed};
+  const sh=sheetHtml(vol,1,dummy,0);
+  if(vol==="two"){
+    stage.innerHTML='<div class="page land"><div class="landrow">'+sh+sh+'</div></div>';
+  }else{
+    stage.innerHTML='<div class="page">'+sh+'</div>';
+  }
+  const sheet=stage.querySelector('.sheet');
+  const field=sheet.querySelector('.field');
+  const sr=sheet.getBoundingClientRect(),fr=field.getBoundingClientRect();
+  return {sheetW:sr.width/PXMM,sheetH:sr.height/PXMM,
+    fieldW:fr.width/PXMM,fieldH:fr.height/PXMM};
+}
+ 
+function fitRows(){
+  [].slice.call(stage.querySelectorAll('.qrow')).forEach(function(row){
+    const r=row.querySelector('.row');
+    if(r){
+      const cell=r.querySelector('.qcell');
+      if(cell){
+        const cw=cell.getBoundingClientRect().width;
+        const lim=cw-1.4*PXMM;
+        const qbs=[].slice.call(r.querySelectorAll('.qb'));
+        let fs=parseFloat(getComputedStyle(r).getPropertyValue('--fs'))||16.4;
+         
+        const settle=()=>{
+          const gap=8/16.4*fs*PXMM;
+          let worst=0;
+          qbs.forEach(q=>{
+            const hs=[].slice.call(q.querySelectorAll('.half'));
+            hs.forEach(h=>{h.style.width='auto';});
+            let mx=0;
+            hs.forEach(h=>{
+              const rg=document.createRange();
+              rg.selectNodeContents(h);
+              mx=Math.max(mx,rg.getBoundingClientRect().width);
+            });
+            hs.forEach(h=>{h.style.width=mx.toFixed(2)+'px';});
+            worst=Math.max(worst,2*mx+gap);
+          });
+          return worst;
+        };
+        for(let it=0;it<8;it++){
+          const worst=settle();
+          r.dataset.worst=(worst/PXMM).toFixed(2);
+          r.dataset.lim=(lim/PXMM).toFixed(2);
+          const need=lim/worst;
+          if(need>=1)break;
+          fs=Math.max(6.4,fs*need*0.995);
+          r.style.setProperty('--fs',fs.toFixed(2));
+          if(fs<=6.4)break;
+        }
+        r.dataset.worst=(settle()/PXMM).toFixed(2);
+        r.dataset.fs=fs.toFixed(2);
+      }
+    }
+    const c2=row.querySelector('.chain2row');
+    if(c2)fitChainGroup([].slice.call(c2.querySelectorAll('.chain')));
+    const c1=row.querySelector('.chain:not(.mini)');
+    if(c1)fitChainGroup([c1]);
+  });
+}
+function chainWorst(ch){
+  const wrap=ch.querySelector('.cwrap');
+  const w=wrap.getBoundingClientRect().width;
+  const fs=parseFloat(getComputedStyle(ch).getPropertyValue('--fs'))||16.4;
+  const gap=8/16.4*fs*PXMM;
+  const cell=(w-2*gap)/3;
+  const lim=cell-1.4*PXMM;
+  let worst=0;
+  [].slice.call(ch.querySelectorAll('.chalf')).forEach(function(h){
+    const rg=document.createRange();
+    rg.selectNodeContents(h);
+    worst=Math.max(worst,rg.getBoundingClientRect().width);
+  });
+  return {worst:worst,lim:lim,cell:cell,w:wrap.getBoundingClientRect().width};
+}
+function fitChainGroup(chains){
+  if(!chains.length)return;
+  let fs=parseFloat(getComputedStyle(chains[0]).getPropertyValue('--fs'))||16.4;
+  for(let it=0;it<18;it++){
+    let worst=0,lim=0;
+    chains.forEach(ch=>{const q=chainWorst(ch);worst=Math.max(worst,q.worst);lim=q.lim;});
+    chains.forEach(ch=>{
+      ch.dataset.worst=(worst/PXMM).toFixed(2);
+      ch.dataset.lim=(lim/PXMM).toFixed(2);
+    });
+    if(worst<=lim+0.05)break;
+    fs*=0.97;
+    if(fs<6.4){fs=6.4;break;}
+    chains.forEach(ch=>ch.style.setProperty('--fs',fs.toFixed(2)));
+  }
+  chains.forEach(ch=>{ch.dataset.fs=fs.toFixed(2);});
+}
+ 
+function ansItem(q){
+  const sc=q.kind==="int"?1:1000;
+  if(q.chain){
+    const parts=q.exprs.map(function(e){
+      let s="";
+      for(let j=0;j<e.ns.length;j++){
+        if(j)s+=e.ops[j-1];
+        s+=j===e.bi?'<span class="an">'+fmtU(e.ns[j],sc)+'</span>':fmtU(e.ns[j],sc);
+      }
+      return s;
+    });
+    return '<div class="aitem c">'+q.seq+'. '+parts.join(S.lang==="en"?' = ':' ＝ ')+'</div>';
+  }
+  const side=function(s){
+    let h="";
+    for(let i=0;i<s.ns.length;i++){
+      if(i)h+=s.ops[i-1];
+      h+=i===s.bi?'<span class="an">'+fmtU(s.ns[i],sc)+'</span>':fmtU(s.ns[i],sc);
+    }
+    return h;
+  };
+  return '<div class="aitem">'+q.seq+'. '+side(q.sides[0])+(S.lang==="en"?' = ':' ＝ ')+side(q.sides[1])+'</div>';
+}
+function answerPage(vol,datas){
+  const en=S.lang==="en";
+  const head='<div class="anshd"><span class="t">'+L("参考答案","Answer key")+'</span><span class="s">'
+    +L("每题恰有一个解；算式串两个空，答案加粗。","Each question has exactly one solution; chain boxes are bold.")
+    +'</span></div>';
+  const secs=datas.map(function(d,i){
+    const secHead=vol==="two"
+      ?'<div class="sec">'+L("第 "+(i+1)+" 卷（"+d.qs.length+" 题）","Sheet "+(i+1)+" ("+d.qs.length+" questions)")+'</div>'
+      :'';
+    return '<div class="ansSec">'+secHead+'<div class="ansGrid">'+d.qs.map(ansItem).join('')+'</div></div>';
+  }).join('');
+  const seeds=datas.map(d=>d.seed).join(" / ");
+  const foot='<div class="ansft">'
+    +L("每题恰有一个解；算式串两个空。种子 "+seeds+"。","Each question has exactly one solution; each chain has two boxes. Seed "+seeds+".")
+    +'</div>';
+  if(vol==="two"){
+    return '<div class="page ans land">'+head+'<div class="ansrow">'+secs+'</div>'+foot+'</div>';
+  }
+  return '<div class="page ans">'+head+'<div class="ansbody">'+secs+'</div>'+foot+'</div>';
+}
+ 
+function badModel(datas){
+  const b=S.bad;
+  if(!b)return;
+  const d=datas[0],qs=d.qs;
+  const first=qs.filter(q=>q.shape!=="chain")[0];
+  if(b==="uneq"&&first){
+    const s=first.sides[1-first.blankSide];
+    if(s.ns[0])s.ns[0]=s.ns[0]+1;
+  }
+  if(b==="op"&&first){
+    const s=first.sides[0].ops.length?first.sides[0]:first.sides[1];
+    if(s.ops.length)s.ops[0]="＋";
+  }
+  if(b==="shape"&&first)first.shape=[3,3];
+  if(b==="chainblank"){
+    const q=qs.filter(x=>x.chain)[0];
+    if(q)q.exprs[0].bi=0;
+  }
+  if(b==="chainval"){
+    const q=qs.filter(x=>x.chain)[0];
+    if(q){const e=q.exprs[2];e.ns[1]=e.ns[1]+1;}
+  }
+  if(b==="count"&&qs[0]){
+    const c=JSON.parse(JSON.stringify(qs[0]));
+    d.qs.push(c);
+    if(c.shape==="chain")d.chains.push(c);else d.non.push(c);
+  }
+  if(b==="order"){
+    const q21=d.non.find(q=>q.shape[0]===2&&q.shape[1]===1);
+    const q23=d.non.find(q=>q.shape[0]===2&&q.shape[1]===3);
+    if(q21&&q23){
+      [d.non,d.qs].forEach(function(arr){
+        const a=arr.indexOf(q21),c=arr.indexOf(q23);
+        if(a>=0&&c>=0){arr[a]=q23;arr[c]=q21;}
+      });
+      d.qs.forEach((q,i)=>{q.seq=i+1;});
+    }
+  }
+}
+function badDomEarly(){
+  if(S.bad!=="twoblank")return;
+  const cell=stage.querySelector('.qcell');
+  if(!cell)return;
+  const num=cell.querySelector('.num');
+  if(num){
+    const b=document.createElement('span');
+    b.className='box';
+    num.parentNode.replaceChild(b,num);
+  }
+}
+function badDomLate(){
+  const b=S.bad;
+  if(b==="box"){
+    const x=stage.querySelector('.sheet .box');
+    if(x){x.style.width='9.9mm';x.style.height='8.8mm';}
+  }
+  if(b==="arm"){
+    const x=stage.querySelector('.sheet .tri');
+    if(x)x.style.left='calc(50% + 1.6mm)';
+  }
+  if(b==="ans"){
+    const x=document.querySelector('.page.ans .an');
+    if(x)x.textContent='99';
+  }
+  if(b==="seam"){
+    const x=stage.querySelector('.cut');
+    if(x)x.style.left='128mm';
+  }
+  if(b==="hdline"){
+    const x=stage.querySelector('.sheet .hd');
+    if(x)x.style.borderBottomWidth='0px';
+  }
+  if(b==="example"){
+    const x=stage.querySelector('.rulebar .diag');
+    if(x)x.parentNode.removeChild(x);
+  }
+  if(b==="qnhit"){
+    [].slice.call(stage.querySelectorAll(".chain>.qn")).forEach(function(x){
+      x.style.position="absolute";x.style.left="0";x.style.top="0";x.style.margin="0";
+    });
+  }
+  if(b==="urow"){
+    [].slice.call(document.querySelectorAll(".urow .fset")).forEach(function(x){x.style.flex="0 0 auto";});
+    const a=document.querySelector(".urow .act");
+    if(a)a.style.flex="0 0 auto";
+  }
+  if(b==="legend"){
+    const st=document.createElement("style");
+    st.textContent=".fset>legend{font-size:16px}";
+    document.head.appendChild(st);
+  }
+  if(b==="footflush"){
+    [].slice.call(stage.querySelectorAll(".ft .sp")).forEach(function(x){x.style.marginRight="0";});
+  }
+  if(b==="noprint"){
+    document.body.style.setProperty("print-color-adjust","economy");
+    document.body.style.setProperty("-webkit-print-color-adjust","economy");
+  }
+}
+ 
+function statLine(vol,datas,shell,nQ){
+  const counts={21:0,22:0,23:0,chain:0},kinds={int:0,dec:0},us={10:0,20:0,100:0,dec:0};
+  datas.forEach(d=>d.qs.forEach(q=>{
+    const k=q.chain?"chain":String(q.shape[0])+String(q.shape[1]);
+    counts[k]++;kinds[q.kind]++;
+    if(q.kind==="int")us[q.U]++;else us.dec++;
+  }));
+  let rows=[];
+  datas.forEach(d=>{
+    const non=d.non.length,ch=d.chains.length;
+    rows.push(Math.ceil(non/(vol==="two"?2:3))+(vol==="two"?ch:Math.ceil(ch/2)));
+  });
+  const fsList=[],mrList=[];
+  [].slice.call(stage.querySelectorAll('.row,.chain')).forEach(el=>{
+    if(el.dataset.fs)fsList.push(parseFloat(el.dataset.fs));
+    if(el.dataset.worst&&el.dataset.lim)mrList.push(parseFloat(el.dataset.lim)-parseFloat(el.dataset.worst));
+  });
+  const minFs=fsList.length?Math.min.apply(null,fsList):0;
+  const minMr=mrList.length?Math.min.apply(null,mrList):0;
+  const L1='<b>'+L("题量","Count")+'</b> '+datas.map(d=>d.qs.length).join(' + ')
+    +'（2对1 '+counts[21]+' · 2对2 '+counts[22]+' · 2对3 '+counts[23]+' · 算式串 '+counts.chain
+    +'；整数 '+kinds.int+' : 小数 '+kinds.dec+(hasDec()&&intUs().length?'；'+intUs().map(U=>U+'内 '+us[U]).join(' / '):'')+'）';
+  const L2='<b>'+L("版面","Layout")+'</b> '+L("场 ","field ")+mm(shell.fieldW)+'×'+mm(shell.fieldH)
+    +'mm · '+L("行 ","rows ")+rows.join(" + ");
+  const L3='<b>'+L("字号 / 余量","Font / margin")+'</b> '+L("最小 ","min ")+minFs.toFixed(2)+'pt · '
+    +L("最小余量 ","min margin ")+mm(minMr)+'mm';
+  const L4=datas.length>1
+    ?'<b>'+L("种子","Seed")+'</b> '+datas[0].seed+L(" 起（逐卷 +7919，共 "+datas.length+" 卷）"," start (+7919 per sheet, "+datas.length+" sheets)")
+    :'<b>'+L("种子","Seed")+'</b> '+datas[0].seed;
+  const notes=[];
+  datas.forEach(d=>{const arr=[].concat(d.note||[],d.info||[]);if(arr.length)notes.push(arr.join('；'));});
+  if(S.dpOff){
+    const offs=[1,2].filter(b=>S.dpOff&b).map(dpName);
+    notes.push(L("版面放不下，已停用小数 "+offs.join("、"),"Too wide: "+offs.join(", ")+" disabled"));
+  }
+  $('#stat').innerHTML=[L1,L2,L3].join(' · ')+(notes.length?'<br><b>'+L("提示","Note")+'</b> '+notes.join('；'):'');
+}
+ 
+let GRAY_DEPTH=0;
+function grayDecTier(){
+   
+  const els=[].slice.call(stage.querySelectorAll('.sheet .row[data-dec="1"],.sheet .chain[data-dec="1"]'));
+  if(!els.length)return false;
+  let mn=99;
+  els.forEach(el=>{const v=parseFloat(el.dataset.fs);if(!isNaN(v))mn=Math.min(mn,v);});
+  const bits=[1,2].filter(b=>S.dp&b);
+  if(mn>=6.95||bits.length<2||GRAY_DEPTH>=2)return false;
+  S.dpOff|=bits[bits.length-1];
+  GRAY_DEPTH++;
+  syncSeg();
+  render();
+  GRAY_DEPTH--;
+  return true;
+}
+function render(){
+  const vol=S.vol;
+  S.dp=activeDp();
+  const shell=renderShell(vol);
+  const nQ=autoCount(shell.fieldH,vol);
+   
+  const cnt=vol==="two"?S.copies+(S.copies%2):S.copies;
+  const perPage=vol==="two"?2:1;
+  const batches=[];
+  for(let g=0;g<cnt;g+=perPage){
+    const ds=[];
+    for(let j=0;j<perPage;j++){
+      const i=g+j;
+      ds.push(buildQuestions(nQ,(S.seed+7919*i)>>>0,vol,1));
+    }
+    batches.push(ds);
+  }
+  const datas=[].concat.apply([],batches);
+  badModel(datas);
+  let html="";
+  batches.forEach(function(ds,bi){
+    if(vol==="two"){
+      html+='<div class="page land"><div class="landrow">'
+        +ds.map((d,i)=>sheetHtml(vol,i+1,d,shell.fieldH)).join('')
+        +cutHtml()+'</div></div>';
+    }else{
+      html+='<div class="page">'+sheetHtml(vol,bi+1,ds[0],shell.fieldH)+'</div>';
+    }
+  });
+  if(S.ans==="page")batches.forEach(function(ds){html+=answerPage(vol,ds);});
+  stage.innerHTML=html;
+  badDomEarly();
+  fitRows();
+  badDomLate();
+  RENDER={vol:vol,datas:datas,batches:batches,cnt:cnt,shell:shell,nQ:nQ};
+  statLine(vol,datas,shell,nQ);
+  if(grayDecTier())return;
+  runProbe();
+}
+ 
+function rmm(el){const r=el.getBoundingClientRect();return {x:r.left/PXMM,y:r.top/PXMM,
+  w:r.width/PXMM,h:r.height/PXMM,cx:(r.left+r.width/2)/PXMM,cy:(r.top+r.height/2)/PXMM};}
+function f2(v){return (Math.round(v*100)/100).toFixed(2);}
+function near(a,b,t){return Math.abs(a-b)<=t;}
+function placesOf(v){v=Math.round(v);if(v%1000===0)return 0;if(v%100===0)return 1;if(v%50===0)return 2;return 3;}
+function maxDpNow(){return (S.dp&4)?3:((S.dp&2)?2:1);}
+function runProbe(){
+  if(!RENDER)return;
+  const out=[];let fails=0,checks=0;
+  const ck=function(id,txt,ok){checks++;if(!ok)fails++;out.push(id+" "+txt+(ok?" ✓":" ✗"));};
+  const info=function(t){out.push("    "+t);};
+  const vol=RENDER.vol,datas=RENDER.datas;
+  const pages=[].slice.call(stage.querySelectorAll('.page'));
+  const sheets=[].slice.call(stage.querySelectorAll('.sheet'));
+  const pg=rmm(pages[0]);
+  const expPage=vol==="two"?[297,210]:[210,297];
+  out.push("== 数秤平平 v2.5 · "+vol+" · "+S.lang+" · ans="+S.ans+" · bad="+(S.bad||"-")+" ==");
+  ck("L42","纸 "+f2(pg.w)+"×"+f2(pg.h)+"mm（应 "+expPage[0]+"×"+expPage[1]+"）",
+    near(pg.w,expPage[0],0.3)&&near(pg.h,expPage[1],0.3));
+  ck("L42","卷面 "+f2(RENDER.shell.sheetW)+"×"+f2(RENDER.shell.sheetH)
+    +"mm · 场 "+f2(RENDER.shell.fieldW)+"×"+f2(RENDER.shell.fieldH)+"mm",
+    near(RENDER.shell.sheetW,vol==="two"?126:184,0.3)
+    &&near(RENDER.shell.sheetH,vol==="two"?183:264,0.3)
+    &&near(RENDER.shell.fieldW,vol==="two"?124:184,0.3)
+    &&sheets.length===RENDER.cnt);
+
+  
+
+
+
+
+
+
+
+  const opCnt=S.ops.size;
+  datas.forEach(function(d,di){
+    const tag=vol==="two"?"卷"+(di+1):"卷";
+    const non=d.qs.filter(q=>!q.chain);
+    const fmk={},fmo={};let famDup=0,foDup=0;
+    non.forEach(function(q){
+      const k=famKey(q);if(!k)return;
+      if(fmk[k])famDup++;else fmk[k]=q.seq;
+      const ko=famOpKey(q);if(fmo[ko])foDup++;else fmo[ko]=q.seq;});
+    const infoN=(d.info||[]).reduce(function(s,t){
+      const m=String(t).match(/重演 (\d+) 题/);return s+(m?+m[1]:0);},0);
+    if(opCnt>=2)ck("L65",tag+" 数字族不重演：同组数重复 "+famDup+" 题（应 0）",famDup===0);
+    else ck("L65",tag+" 单运算窄池：换姿势重演 "+foDup+" 题 · 提示已说明 "+infoN+" 题",foDup===infoN);
+    if(opCnt>=2&&non.length>=12){
+      const cnt={};
+      non.forEach(function(q){const f=formName(q);cnt[f]=(cnt[f]||0)+1;});
+      const ks=Object.keys(cnt);
+      const mx=ks.length?Math.max.apply(null,ks.map(k=>cnt[k])):0;
+      let adjF=0,prevF="";
+      non.forEach(function(q){const f=formName(q);if(f===prevF)adjF++;prevF=f;});
+      const plan=d.plan||{};let pn=0,hit=0;
+      non.forEach(function(q,j){const w=plan[j];if(!w)return;pn++;if(formName(q)===w)hit++;});
+      ck("L66",tag+" 题型不扎堆：计划铺满 "+pn+"/"+non.length+" · 命中 "+hit+"/"+pn+"（≥70%）"
+        +" · 单题型最多 "+mx+"（≤7）· 相邻同题型 "+adjF+"（≤2）",
+        pn===non.length&&hit*10>=pn*7&&mx<=7&&adjF<=2);
+    }
+    if(opCnt>=2&&non.length>=12){
+      const lone=non.filter(function(q){return isLoneForm(formName(q));});
+      let flipBad=0,ps="";
+      lone.forEach(function(q){const s=q.blankSide===0?"左":"右";if(s===ps)flipBad++;ps=s;});
+      ck("L67",tag+" 逆推为主：顺推 "+lone.length+"/"+non.length+"（≤1/3）· 结果框朝向断档 "+flipBad,
+        lone.length*3<=non.length&&flipBad===0);
+    }
+  });
+   
+  datas.forEach(function(d,di){
+    const tag=vol==="two"?"卷"+(di+1):"卷";
+    const allocSum=Object.keys(d.alloc).reduce((s,k)=>s+d.alloc[k],0);
+    ck("L43",tag+" 题量 "+d.qs.length+" / 计划 "+allocSum+"（nQ "+RENDER.nQ+"）"
+      +(d.note.length?" · 提示："+d.note.join("；"):""),
+      d.qs.length===allocSum&&allocSum===RENDER.nQ&&d.note.length===0);
+    const shTxt=Object.keys(d.alloc).map(k=>k+" "+d.got[k]+"/"+d.alloc[k]).join(" · ");
+    ck("L43",tag+" 题型 "+shTxt,Object.keys(d.alloc).every(k=>d.got[k]===d.alloc[k]));
+    const intN=d.qs.filter(q=>q.kind==="int").length;
+    const decN=d.qs.filter(q=>q.kind==="dec").length;
+    const needDec=hasDec()?(intUs().length?Math.round(RENDER.nQ/2):RENDER.nQ):0;
+    ck("L43",tag+" 整数/小数 "+intN+":"+decN+"（应 "+(RENDER.nQ-needDec)+":"+needDec+"）",
+      intN===RENDER.nQ-needDec&&decN===needDec);
+    if(intUs().length){
+      const us=intUs();
+      const base=Math.floor(intN/us.length);
+      const rem=intN-base*us.length;
+      const exp={};
+      us.forEach((U,i)=>{exp[U]=base+(i<rem?1:0);});
+      const got={};
+      d.qs.forEach(q=>{if(q.kind==="int")got[q.U]=(got[q.U]||0)+1;});
+      ck("L43",tag+" 整数分档 "+us.map(U=>U+"内 "+(got[U]||0)).join(" / "),
+        us.every(U=>(got[U]||0)===exp[U]));
+    }
+    ck("L43",tag+" 题号 1.."+d.qs.length,d.qs.every((q,i)=>q.seq===i+1));
+    const sigs=new Set(d.qs.map(q=>q.chain?chainSig(q):canonQ(q)));
+    ck("L43",tag+" 无重复题 "+d.qs.length,sigs.size===d.qs.length);
+  });
+  const onBits=[1,2].filter(b=>S.dp&b);
+  ck("L43","小数位档 勾 "+S.dpWant+" → 用 "+S.dp+(S.dpOff?"（自动停用 "+S.dpOff+"）":""),
+    onBits.length>=1&&(S.dp&~S.dpWant)===0&&(!S.dpOff||(S.dpOff&S.dpWant)===S.dpOff));
+  const hHint=document.getElementById('dpHint');
+  if(S.dpOff){
+    ck("L43","灰度提示与禁用：提示「"+(hHint?hHint.textContent.trim():"-")+"」",
+      !!hHint&&!hHint.hidden&&hHint.textContent.trim().length>0
+      &&[1,2].every(b=>!(S.dpOff&b)||document.getElementById('dp'+(b===1?1:2)).disabled));
+  }else{
+    ck("L43",hasDec()?"灰度提示已隐藏":"无小数档：提示「"+(hHint?hHint.textContent.trim():"-")+"」",
+      hasDec()?(!hHint||hHint.hidden):(!!hHint&&!hHint.hidden&&hHint.textContent.trim().length>0));
+  }
+
+   
+  let nonTotal=0,nonBad=0,domNonBad=0;
+  datas.forEach(function(d){
+    nonTotal+=d.non.length;
+    d.non.forEach(function(q){
+      let bad=0,txt=[];
+      const key=String(q.shape[0])+String(q.shape[1]);
+      if(!S.shapes.has(key)){bad++;txt.push("形状未勾");}
+      const lens=[q.sides[0].ns.length,q.sides[1].ns.length].sort().join("");
+      const want=[q.shape[0],q.shape[1]].sort().join("");
+      if(lens!==want){bad++;txt.push("形状/边数");}
+      const blanks=(q.sides[0].bi>=0?1:0)+(q.sides[1].bi>=0?1:0);
+      if(blanks!==1){bad++;txt.push("空数"+blanks);}
+      const allowed=opsOf(S.ops);
+      if(q.sides.some(s=>s.ops.some(o=>allowed.indexOf(o)<0))){bad++;txt.push("运算未勾");}
+      const legal=q.kind==="int"?legalIntQ(q):legalDecQ(q);
+      if(!legal){bad++;txt.push("不合法");}
+      const sol=q.kind==="int"?solveInt(q):solveDec(q);
+      if(sol.n!==1||sol.s!==q.s){bad++;txt.push("解 "+sol.n+"/"+sol.s);}
+      const bs=q.sides[q.blankSide];
+      if(!bs||bs.bi<0||bs.ns[bs.bi]!==q.s){bad++;txt.push("答案位");}
+      if(q.chain){bad++;txt.push("串混入");}
+      if(q.kind==="dec"){
+        const md=maxDpNow();let mx=0;
+        q.sides.forEach(s=>s.ns.forEach(v=>{mx=Math.max(mx,placesOf(v));}));
+        if(mx>md){bad++;txt.push("小数位 "+mx+">"+md);}
+      }
+      if(bad){nonBad++;info("Q"+q.seq+" 非串坏点："+txt.join("、"));}
+    });
+  });
+  [].slice.call(stage.querySelectorAll('.sheet .qcell')).forEach(function(c){
+    if(c.querySelectorAll('.box').length!==1)domNonBad++;
+  });
+  ck("L44","非串 "+nonTotal+" 题：形状/单空/运算/合法/唯一解",nonBad===0);
+  ck("L44","DOM 非串格 "+stage.querySelectorAll('.sheet .qcell').length+" 个，每格 1 个方框",
+    stage.querySelectorAll('.sheet .qcell').length===nonTotal&&domNonBad===0);
+
+   
+  let chTotal=0,chBad=0;
+  datas.forEach(function(d){
+    chTotal+=d.chains.length;
+    d.chains.forEach(function(q){
+      let bad=0,txt=[];
+      if(q.exprs.length!==3){bad++;txt.push("不是三式");}
+      if(q.exprs[0].bi>=0){bad++;txt.push("首式有空格");}
+      const blanks=q.exprs.filter(e=>e.bi>=0).length;
+      if(blanks!==2){bad++;txt.push("空数"+blanks);}
+      if(q.answers.length!==2){bad++;txt.push("答案数");}
+      q.answers.forEach(function(a){
+        if(!q.exprs[a.ei]||q.exprs[a.ei].ns[a.p]!==a.s){bad++;txt.push("答案位");}
+      });
+      if(!legalChain(q)){bad++;txt.push("不合法");}
+      const allowed=opsOf(S.ops);
+      q.exprs.forEach(function(e){
+        if(allowed.indexOf(e.ops[0])<0){bad++;txt.push("运算未勾");}
+        const t=evalUnits(e.ns,e.ops,q.kind==="int"?1:1000);
+        if(!t.ok||t.end!==q.V){bad++;txt.push("三式不同值");}
+      });
+      if(q.kind==="dec"){
+        const md=maxDpNow();let mx=0;
+        q.exprs.forEach(e=>e.ns.forEach(v=>{mx=Math.max(mx,placesOf(v));}));
+        if(mx>md){bad++;txt.push("小数位 "+mx+">"+md);}
+      }
+      if(bad){chBad++;info("串 Q"+q.seq+" 坏点："+txt.join("、"));}
+    });
+  });
+  let chDomBad=0;
+  [].slice.call(stage.querySelectorAll('.sheet .chain')).forEach(function(c){
+    if(c.querySelectorAll('.box').length!==2)chDomBad++;
+  });
+  ck("L45","算式串 "+chTotal+" 题：首式已知/两空/三式同值/范围",chBad===0);
+  ck("L45","DOM 算式串 "+stage.querySelectorAll('.sheet .chain').length+" 个，每串 2 个方框",
+    stage.querySelectorAll('.sheet .chain').length===chTotal&&chDomBad===0);
+
+   
+  let halfBad=0,triBad=0,triSizeBad=0,gapBad=0,beamBad=0,boxBad=0;
+  let worstHalf=0,worstTri=0,gapMin=9,gapMax=-9,bwMin=99,bwMax=0,bhMin=99,bhMax=0;
+  [].slice.call(stage.querySelectorAll('.sheet .qcell')).forEach(function(cell){
+    const qb=cell.querySelector('.qb');
+    if(!qb)return;
+    const rowEl=cell.closest('.row');
+    const fs=rowEl&&rowEl.dataset.fs?parseFloat(rowEl.dataset.fs):16.4;
+    const k=fs/16.4;
+    const hs=[].slice.call(cell.querySelectorAll('.half'));
+    if(hs.length===2){
+      const a=rmm(hs[0]),b=rmm(hs[1]);
+      const d=Math.abs(a.w-b.w);
+      worstHalf=Math.max(worstHalf,d);
+      if(d>0.25)halfBad++;
+    }
+    const tr=cell.querySelector('.tri');
+    if(tr){
+      const t=rmm(tr),q=rmm(qb);
+      const d=Math.abs(t.cx-q.cx);
+      worstTri=Math.max(worstTri,d);
+      if(d>0.25)triBad++;
+      if(Math.abs(t.w-16*k)>0.35||Math.abs(t.h-8*k)>0.35)triSizeBad++;
+    }
+    const bm=cell.querySelector('.beam');
+    const bx=cell.querySelector('.box');
+    if(bm&&bx){
+      const m=rmm(bm),b=rmm(bx),q=rmm(qb);
+      if(Math.abs(m.w-q.w)>0.25||m.h<0.3||m.h>0.5)beamBad++;
+      const g=m.y-(b.y+b.h);
+      gapMin=Math.min(gapMin,g);gapMax=Math.max(gapMax,g);
+      if(g<0.55||g>1.05)gapBad++;
+      bwMin=Math.min(bwMin,b.w);bwMax=Math.max(bwMax,b.w);
+      bhMin=Math.min(bhMin,b.h);bhMax=Math.max(bhMax,b.h);
+      if(Math.abs(b.w-9*k)>0.18||Math.abs(b.h-8*k)>0.18)boxBad++;
+    }
+  });
+  ck("L46","两臂等宽 差≤"+f2(worstHalf)+"mm（≤0.25）",halfBad===0);
+  ck("L46","三角居中 差≤"+f2(worstTri)+"mm（≤0.25）",triBad===0);
+  ck("L46","三角随字号缩 16k×8k（k=fs/16.4）",triSizeBad===0);
+  ck("L46","方框底-横线顶 "+f2(gapMin)+".."+f2(gapMax)+"mm（0.8 上下）",gapBad===0);
+  ck("L46","横线 0.4mm 且通宽",beamBad===0);
+  ck("L46","非串方框 "+f2(bwMin)+"×"+f2(bhMin)+".."+f2(bwMax)+"×"+f2(bhMax)+"mm（9k×8k）",boxBad===0);
+
+   
+  let widthBad=0,minFs=99,minMr=99;
+  [].slice.call(stage.querySelectorAll('.sheet .row')).forEach(function(r){
+    const fs=parseFloat(r.dataset.fs),worst=parseFloat(r.dataset.worst),lim=parseFloat(r.dataset.lim);
+    minFs=Math.min(minFs,fs);minMr=Math.min(minMr,lim-worst);
+    if(!(worst<=lim+0.05)){
+      widthBad++;
+      info("DBGW Q"+(r.querySelector('.qn')?r.querySelector('.qn').textContent:"?")
+        +" fs="+r.dataset.fs+" worst="+r.dataset.worst+" lim="+r.dataset.lim
+        +" text="+r.textContent.replace(/\s+/g,' ').slice(0,120));
+    }
+  });
+  [].slice.call(stage.querySelectorAll('.sheet .chain')).forEach(function(c){
+    const fs=parseFloat(c.dataset.fs),worst=parseFloat(c.dataset.worst),lim=parseFloat(c.dataset.lim);
+    minFs=Math.min(minFs,fs);minMr=Math.min(minMr,lim-worst);
+    if(!(worst<=lim+0.05))widthBad++;
+  });
+  ck("L47","最宽算式 ≤ 格宽-1.4mm；最小字号 "+f2(minFs)+"pt（≥6.4），最小余量 "+f2(minMr)+"mm",
+    widthBad===0&&minFs>=6.35);
+  let ctriBad=0,cbeamBad=0,chalfBad=0;
+  [].slice.call(stage.querySelectorAll('.sheet .chain')).forEach(function(ch){
+    const wrap=ch.querySelector('.cwrap');
+    if(!wrap)return;
+    const r=rmm(wrap);
+    const fsC=parseFloat(ch.dataset.fs)||16.4;
+    const gap=8/16.4*fsC;
+    const cell=(r.w-2*gap)/3;
+    const ta=ch.querySelector('.ctri.a'),tb=ch.querySelector('.ctri.b');
+    if(ta&&tb){
+      const ea=r.x+cell+gap/2,eb=r.x+2*cell+1.5*gap;
+      const a=rmm(ta),b=rmm(tb);
+      const da=Math.abs(a.cx-ea),db=Math.abs(b.cx-eb);
+      if(da>0.3||db>0.3){
+        ctriBad++;
+        const cl=getComputedStyle(ta).left;
+        info("串 Q"+(ch.querySelector('.qn')?ch.querySelector('.qn').textContent:"?")
+          +" 三角偏 "+f2(Math.max(da,db))+"mm · A="+f2(a.cx)+" 期望="+f2(ea)
+          +" · left="+cl+" cgap="+getComputedStyle(wrap).getPropertyValue('--cgap')
+          +" wrapw="+f2(r.w));
+      }
+    }
+    const bl=ch.querySelector('.cbeam.l'),br=ch.querySelector('.cbeam.r');
+    if(bl&&br){
+      const a=rmm(bl),b=rmm(br);
+      if(Math.abs(a.x-r.x)>0.3||Math.abs(a.w-(2*cell+gap))>0.3
+        ||Math.abs(b.x-(r.x+cell+gap))>0.3||Math.abs(b.w-(2*cell+gap))>0.3){
+        cbeamBad++;
+        info("DBGB Q"+(ch.querySelector('.qn')?ch.querySelector('.qn').textContent:"?")
+          +" wrap x="+f2(r.x)+" w="+f2(r.w)+" cell="+f2(cell)
+          +" L x="+f2(a.x)+" w="+f2(a.w)+" R x="+f2(b.x)+" w="+f2(b.w)
+          +" 期望 L="+f2(r.x)+" w="+f2(2*cell+gap)+" R="+f2(r.x+cell+gap));
+      }
+    }
+    const hs=[].slice.call(ch.querySelectorAll('.chalf'));
+    if(hs.length===3){
+      const w0=rmm(hs[0]).w;
+      if(hs.some(h=>Math.abs(rmm(h).w-w0)>0.25))chalfBad++;
+    }
+  });
+  ck("L47","算式串三角落在格缝心（缝 8k 随字号）",ctriBad===0);
+  ck("L47","算式串两横线通宽、三格等宽",cbeamBad===0&&chalfBad===0);
+
+   
+  const field=stage.querySelector('.sheet .field');
+  const fr=rmm(field);
+  const qrows=[].slice.call(field.querySelectorAll('.qrow'));
+  let sumH=0;
+  qrows.forEach(r=>{sumH+=rmm(r).h;});
+  const last=qrows[qrows.length-1];
+  const lr=last?rmm(last):{y:fr.y+fr.h,h:0};
+  ck("L48","场 "+f2(fr.w)+"×"+f2(fr.h)+"mm · "+qrows.length+" 行 · 行高合计 "+f2(sumH)+"mm",
+    sumH<=fr.h+0.3);
+  ck("L48","末行底在场内（余 "+f2(fr.y+fr.h-lr.y-lr.h)+"mm）",(lr.y+lr.h)<=fr.y+fr.h+0.3);
+  let rowOver=0;
+  qrows.forEach(function(r){if(r.scrollHeight>r.clientHeight+1){
+    rowOver++;
+    info("ROWOVER h="+f2(rmm(r).h)+" scrollH="+r.scrollHeight+" clientH="+r.clientHeight
+      +" 内容="+(r.textContent||"").replace(/\s+/g," ").slice(0,60));
+  }});
+  if(field.scrollHeight>field.clientHeight+1)info("FIELDOVER scrollH="+field.scrollHeight+" clientH="+field.clientHeight);
+  ck("L48","行内不溢出、场不溢出",rowOver===0&&field.scrollHeight<=field.clientHeight+1);
+  const ft=rmm(stage.querySelector('.sheet .ft'));
+  ck("L48","页脚在场下",ft.y>=fr.y+fr.h-0.3);
+
+   
+  const ansPages=[].slice.call(stage.querySelectorAll('.page.ans'));
+  const expAns=S.ans==="page"?RENDER.batches.length:0;
+  ck("L49","答案页 "+ansPages.length+" 页（应 "+expAns+"）",ansPages.length===expAns);
+  if(expAns){
+    ck("L49","答案页排在全部卷面之后",
+      pages.indexOf(ansPages[0])===pages.length-expAns&&!ansPages[0].querySelector('.sheet'));
+    const anAll=[],expAll=[];
+    ansPages.forEach(function(a,ai){
+      const batch=RENDER.batches[ai];
+      const items=[].slice.call(a.querySelectorAll('.aitem'));
+      const total=batch.reduce((s,d)=>s+d.qs.length,0);
+      ck("L49","答案页"+(ai+1)+" 条目 "+items.length+" = 题数 "+total,items.length===total);
+      [].slice.call(a.querySelectorAll('.an')).forEach(x=>{anAll.push(x.textContent.trim());});
+      batch.forEach(function(d){d.qs.forEach(function(q){
+        const sc=q.kind==="int"?1:1000;
+        if(q.chain){
+          q.exprs.forEach(function(e){if(e.bi>=0)expAll.push(fmtU(e.ns[e.bi],sc));});
+        }else{
+          expAll.push(fmtU(q.s,sc));
+        }
+      });});
+      const fsMin=items.length?Math.min.apply(null,items.map(x=>parseFloat(getComputedStyle(x).fontSize)*72/96)):0;
+      ck("L49","答案页"+(ai+1)+" 字号 ≥7.5pt（最小 "+f2(fsMin)+"pt）",fsMin>=7.4);
+      const ar=rmm(a),ew=vol==="two"?[297,210]:[210,297];
+      ck("L49","答案页"+(ai+1)+" 方向与卷面同 "+f2(ar.w)+"×"+f2(ar.h)+"mm",near(ar.w,ew[0],0.3)&&near(ar.h,ew[1],0.3));
+      ck("L49","答案页"+(ai+1)+" 不印裁开线",!a.querySelector('.cut'));
+      let clip=0;
+      items.forEach(function(it){if(it.scrollWidth>it.clientWidth+1){
+        clip++;
+        info("ANSCLIP w="+it.clientWidth+" scrollW="+it.scrollWidth+" 文本="+(it.textContent||"").slice(0,60));
+      }});
+      if(a.scrollHeight>a.clientHeight+1)info("ANSOVER scrollH="+a.scrollHeight+" clientH="+a.clientHeight);
+      ck("L49","答案页"+(ai+1)+" 不裁字、页不超",clip===0&&a.scrollHeight<=a.clientHeight+1);
+      if(vol==="two")ck("L49","答案页"+(ai+1)+" 两卷 1 页装 2 卷",a.querySelectorAll('.ansSec').length===2);
+    });
+    ck("L49","答案值逐条一致 "+anAll.length+" 个",anAll.length===expAll.length&&anAll.every((v,i)=>v===expAll[i]));
+  }
+
+   
+  if(vol==="two"){
+    const sh1=sheets[0],sh2=sheets[1];
+    const r1=rmm(sh1),r2=rmm(sh2);
+    ck("L50","两卷 "+sheets.length+" 张，各 126×183mm",
+      sheets.length===RENDER.cnt&&near(r1.w,126,0.3)&&near(r1.h,183,0.3)&&near(r2.w,126,0.3)&&near(r2.h,183,0.3));
+    const seam=r2.x-(r1.x+r1.w);
+    ck("L50","左右各一卷、缝 "+f2(seam)+"mm（20）",r2.x>r1.x+r1.w&&near(seam,20,0.5));
+    const cut=stage.querySelector('.cut');
+    if(cut){
+      const c=rmm(cut),pr=rmm(pages[0]);
+      ck("L50","裁开线线心离纸中线 "+f2(Math.abs(c.cx-pr.cx))+"mm（≤1.0）",Math.abs(c.cx-pr.cx)<=1.0);
+      ck("L50","裁开线独占缝宽 "+f2(c.w)+"mm",near(c.w,20,0.5));
+      ck("L50","裁开文案在",
+        (cut.textContent||"").indexOf(S.lang==="en"?"Cut along":"沿虚线裁开")>=0);
+    }
+    const f1=rmm(sh1.querySelector('.field'));
+    ck("L50","两卷场 "+f2(f1.w)+"×"+f2(f1.h)+"mm（宽 124）",near(f1.w,124,0.3));
+  }else{
+    ck("L50","一卷不印裁开线",!stage.querySelector('.cut'));
+  }
+
+   
+  const cjk=/[\u4e00-\u9fff]/;
+  if(S.lang==="en"){
+    ck("L51","英文纸面无中文",!cjk.test(stage.textContent));
+    ck("L51","文档标题英文",document.title.indexOf("Number Balance")>=0);
+  }else{
+    ck("L51","文档标题中文",document.title.indexOf("数秤平平")>=0);
+    const rb=stage.querySelector('.rulebar');
+    if(S.rule){
+      ck("L51","游戏说明用用户整句",
+        !!rb&&rb.textContent.indexOf("请在方框中填入适当的数，让天平实现平衡（让等式成立）。")>=0);
+    }else{
+      ck("L51","说明已关闭：纸面无 .rulebar",!rb);
+    }
+  }
+
+   
+  datas.forEach(function(d,di){
+    const sheet=sheets[di];
+    if(!sheet)return;
+    const qns=[].slice.call(sheet.querySelectorAll('.qn')).map(x=>parseInt(x.textContent,10));
+    ck("L52","卷"+(di+1)+" 题号 1.."+d.qs.length,
+      qns.length===d.qs.length&&qns.every((v,i)=>v===i+1));
+    const ftTxt=sheet.querySelector('.ft').textContent;
+    ck("L52","卷"+(di+1)+" 页脚题数/种子",ftTxt.indexOf(String(d.qs.length))>=0&&ftTxt.indexOf(String(d.seed))>=0);
+    ck("L52","卷"+(di+1)+" 卷头/说明/页脚随开关",
+      (!!sheet.querySelector('.hd')===!!S.hdr)&&(!!sheet.querySelector('.rulebar')===!!S.rule)&&!!sheet.querySelector('.ft'));
+  });
+
+   
+  if(!QP.get("seed")){
+    ck("L69","默认种子＝当天日期 "+dateSeed()+"（实际 "+S.seed+"）",S.seed===dateSeed());
+  }
+  sheets.forEach(function(sh,si){
+    const sp=sh.querySelector('.ft .sp');if(!sp)return;
+    const g=rmm(sh).x+rmm(sh).w-rmm(sp).x-rmm(sp).w;
+    ck("L68","卷"+(si+1)+" 页脚种子右安全缝 "+f2(g)+"mm（≥1.5）",g>=1.5);
+  });
+
+   
+  const nonSelP=["21","22","23"].filter(k=>S.shapes.has(k));
+  const hasChP=S.shapes.has("chain");
+  let expNon=0,expCh=0;
+  if(!nonSelP.length){expNon=0;expCh=hasChP?(vol==="two"?7:22):0;}
+  else if(vol==="two"){expNon=hasChP?8:10;expCh=hasChP?2:0;}
+  else if(nonSelP.length===3&&hasChP){expNon=18;expCh=4;}
+  else if(hasChP){expNon=18;expCh=4;}
+  else if(nonSelP.length===1&&nonSelP[0]==="23"){expNon=21;expCh=0;}
+  else{expNon=24;expCh=0;}
+  datas.forEach(function(d,di){
+    const tag=vol==="two"?"卷"+(di+1):"卷";
+    const nonN=d.non.length,chN=d.chains.length;
+    const nonRows=Math.ceil(nonN/(vol==="two"?2:3));
+    const chRows=vol==="two"?chN:Math.ceil(chN/2);
+    ck("L53",tag+" 构成 "+nonN+"+"+chN+"（应 "+expNon+"+"+expCh+"）",
+      nonN===expNon&&chN===expCh&&nonN+chN<=24);
+    const sheet=sheets[di];
+    if(!sheet)return;
+    const rr=[].slice.call(sheet.querySelectorAll('.qrow')).map(r=>rmm(r).h);
+    const h0=rr.length?rr[0]:0;
+    const dmax=rr.reduce((m,h)=>Math.max(m,Math.abs(h-h0)),0);
+    ck("L53",tag+" 行距均分 "+rr.length+" 行 高 "+f2(h0)+"mm 差≤"+f2(dmax)+"mm",
+      rr.length===nonRows+chRows&&dmax<=0.3);
+  });
+
+   
+  let domBad=0;
+  datas.forEach(function(d){
+    d.qs.forEach(function(q){
+      if(q.chain)return;
+      const isI=q.kind==="int";
+      const U=isI?q.U:0;
+      q.sides.forEach(function(s){
+        for(let i=0;i<s.ns.length;i++){
+          const n=s.ns[i];
+          if(isI&&!(n>=1&&n<=U)){domBad++;info("L54 Q"+q.seq+" 数 "+n+"∉1.."+U);}
+        }
+        for(let i=0;i<s.ops.length;i++){
+          const op=s.ops[i],a=s.ns[i],b=s.ns[i+1];
+          if(isI){
+            if(b===1&&op==="÷"){domBad++;info("L54 Q"+q.seq+" ÷1");}
+            if(U>=100){
+              if(op==="×"&&!okMul100(a,b)){domBad++;info("L54 Q"+q.seq+" 100× 因子 "+a+"×"+b);}
+              if(op==="÷"&&DIV100.indexOf(b)<0){domBad++;info("L54 Q"+q.seq+" 100÷ 除数 "+b);}
+            }
+          }else{
+            if(op==="×"&&!easyMul(a,b)){domBad++;info("L54 Q"+q.seq+" 小数× "+fmtU(a,1000)+"×"+fmtU(b,1000));}
+            if(op==="÷"&&!easyDiv(b,true)){domBad++;info("L54 Q"+q.seq+" 小数÷ "+fmtU(b,1000));}
+          }
+        }
+      });
+    });
+  });
+  ck("L54","数域与口算口径（1..U、100 因子、不乘/除 1、小数乘除）",domBad===0);
+
+   
+  let relBad=0,seqBad=0,mixBad=0,mixCnt=0;
+  datas.forEach(function(d){
+    let dMix=0;
+    d.qs.forEach(function(q){
+      if(q.chain)return;
+      if(q.sides[0].ns.length!==2||q.sides[1].ns.length!==2)return;
+      const s0=q.sides[0],s1=q.sides[1];
+      const op0=s0.ops[0],op1=s1.ops[0];
+      if(op0!==op1){
+        const fam=function(o){return (o==="+"||o==="−")?"a":(o==="×"||o==="÷")?"m":"";};
+        if(fam(op0)&&fam(op0)===fam(op1)){dMix++;mixCnt++;return;}    
+        relBad++;info("L55 Q"+q.seq+" 两边跨族运算 "+op0+"/"+op1);return;
+      }
+      const v0=s0.ns.slice(),v1=s1.ns.slice();
+      let ok=false;
+      if(op0==="+"||op0==="−"){
+        const cap=q.kind==="int"?3:1000;
+        const d0=Math.abs(v0[0]-v1[0]),d1=Math.abs(v0[1]-v1[1]);
+        ok=d0>0&&d0===d1&&d0<=cap;
+      }else{
+         
+        const sc0=q.kind==="int"?1:1000;
+        const e0=evalUnits(v0,[op0],sc0),e1=evalUnits(v1,[op1],sc0);
+        ok=e0.ok&&e1.ok&&e0.end===e1.end&&v0.join()!==v1.join();
+      }
+      if(!ok){relBad++;info("L55 Q"+q.seq+" 两边不成对变化 "+v0.join("/")+"＝"+v1.join("/"));}
+    });
+    if(dMix>1)mixBad++;
+    (d.chains||[]).forEach(function(q){
+      const op=q.exprs[0].ops[0];
+      if(op==="×")return;
+      const sc=q.kind==="int"?1:1000,cap=q.kind==="int"?5:1000;
+      const idx=[0,1].map(function(k){return q.exprs.map(function(e){return e.ns[k];});});
+      const ok=idx.some(function(a){
+        const s1=a[1]-a[0],s2=a[2]-a[1];
+        return s1>0&&s1===s2&&s1<=cap;
+      });
+      if(!ok){seqBad++;info("L56 串 "+q.exprs.map(function(e){
+        return e.ns.map(function(n,i){return i===e.bi?"□":fmtU(n,sc);}).join(e.ops[0]);
+      }).join("＝"));}
+    });
+  });
+  ck("L55","2 对 2：加减成对差几、乘除同积/同商，同族混合每页 ≤1 道（共 "+mixCnt+" 道）",relBad===0&&mixBad===0);
+  ck("L56","算式串三式成等差（加数一增一减、减数/除数递增）",seqBad===0);
+
+   
+  let ordBad=0;
+  const rank={21:0,22:1,23:2};
+  datas.forEach(function(d){
+    let lastRank=-1,chSeen=false;
+    d.qs.forEach(function(q){
+      if(q.chain){chSeen=true;return;}
+      if(chSeen){ordBad++;info("L57 Q"+q.seq+" 算式串后还有非串题");return;}
+      const r=rank[String(q.shape[0])+String(q.shape[1])];
+      if(r===undefined)return;
+      if(r<lastRank){ordBad++;info("L57 Q"+q.seq+" 题型回退到 "+q.shape.join("×"));}
+      else lastRank=r;
+    });
+  });
+  ck("L57","组卷顺序 2对1→2对2→2对3→串",ordBad===0);
+   
+  if(S.hdr){
+    [].slice.call(stage.querySelectorAll('.sheet')).forEach(function(sh,si){
+      const hd=sh.querySelector('.hd');
+      const bw=hd?parseFloat(getComputedStyle(hd).borderBottomWidth):0;
+      ck("L58","卷"+(si+1)+" 页眉横线",!!hd&&bw>=(window.devicePixelRatio>=1.5?1.4:0.9));
+    });
+  }else{
+    ck("L58","页眉关闭：无 .hd",!stage.querySelector(".sheet .hd"));
+  }
+  if(S.rule){
+    const rb0=stage.querySelector('.sheet .rulebar');
+    const ex=rb0?rb0.querySelector('.diag b'):null;
+    ck("L59","说明条有填写示范",!!ex&&/\d/.test(ex.textContent)&&!!rb0.querySelector(".diag .ok"));
+  }else{
+    ck("L59","说明关闭：无 .rulebar",!stage.querySelector(".rulebar"));
+  }
+   
+  {
+    const cntE=S.vol==="two"?S.copies+(S.copies%2):S.copies;
+    const exp=[L("数秤平平","Number Balance"),
+      opTag()+(hasDec()?L("·小数","·decimals"):""),
+      String(S.seed)];
+    if(cntE>1)exp.push(L("起"+cntE+"份",cntE+" sets"));
+    const expName=exp.join("_");
+    const before=document.title;
+    window.dispatchEvent(new Event("beforeprint"));
+    const t1=document.title;
+    window.dispatchEvent(new Event("afterprint"));
+    const t2=document.title;
+    const nm=pdfName();
+    ck("L60","PDF 文件名 "+nm,nm===expName&&t1===nm&&t2===before);
+  }
+  {
+    const chs=[].slice.call(stage.querySelectorAll(".sheet .chain"));
+    if(!chs.length){
+      ck("L61","无算式串：题号留空不判",true);
+    }else{
+      let minGap=1e9;
+      chs.forEach(function(ch){
+        const qn=ch.querySelector(".qn");
+        if(!qn)return;
+        const qr=qn.getBoundingClientRect();
+        [].slice.call(ch.querySelectorAll(".chalf")).forEach(function(h){
+          const rg=document.createRange();rg.selectNodeContents(h);
+          const hr=rg.getBoundingClientRect();
+          if(!hr.width&&!hr.height)return;
+          const dx=Math.max(hr.left-qr.right,qr.left-hr.right)/PXMM;
+          const dy=Math.max(hr.top-qr.bottom,qr.top-hr.bottom)/PXMM;
+          minGap=Math.min(minGap,Math.max(dx,dy));
+        });
+      });
+      if(minGap>1e8)minGap=0;
+      ck("L61","算式串题号留空 "+f2(minGap)+"mm（≥0.50）",minGap>=0.5);
+    }
+  }
+  {
+    const ur=document.querySelector(".urow");
+    const f0=ur.children[0],fl=ur.children[ur.children.length-1];
+    if(f0&&fl&&Math.abs(f0.getBoundingClientRect().top-fl.getBoundingClientRect().top)<2){
+      const blank=ur.getBoundingClientRect().right-fl.getBoundingClientRect().right;
+      const ov=ur.scrollWidth-ur.clientWidth;
+      ck("L62","选项区一行铺满（右端 "+Math.round(blank)+"px · 溢出 "+Math.max(0,Math.round(ov))+"px）",
+        blank<=2&&ov<=1);
+    }else{
+      ck("L62","选项区窄窗折行：右端铺满不判",true);
+    }
+  }
+  {
+    let mx=0,n=0;
+    [].slice.call(document.querySelectorAll(".fset>legend")).forEach(function(el){
+      n++;mx=Math.max(mx,parseFloat(getComputedStyle(el).fontSize));
+    });
+    ck("L63","区框标题 "+mx+"px（≤12.5）",n>0&&mx<=12.5);
+  }
+  {
+    const cs=getComputedStyle(document.body);
+    const v=(cs.getPropertyValue("print-color-adjust")||
+      cs.getPropertyValue("-webkit-print-color-adjust")||"").trim();
+    ck("L64","打印保真：背景图形强制输出（print-color-adjust:"+v+"）",v==="exact");
+  }
+
+  info("MM page="+f2(pg.w)+"x"+f2(pg.h)+" sheet="+f2(RENDER.shell.sheetW)+"x"+f2(RENDER.shell.sheetH)
+    +" field="+f2(RENDER.shell.fieldW)+"x"+f2(RENDER.shell.fieldH)
+    +" rows="+qrows.length+" fs="+f2(minFs)+" mr="+f2(minMr)
+    +" seeds="+datas.map(d=>d.seed).join("/"));
+  if(S.bad){
+    out.push("BAD "+S.bad+"（负对照：本次至少要红一条）");
+    if(fails===0){out.push("BAD_NOT_FIRED "+S.bad+" ✗");fails++;checks++;}
+  }
+  out.push("");
+  out.push("RESULT "+(fails?"FAIL "+fails:"PASS")+" · checks="+checks+" · bad="+(S.bad||"-"));
+  probeout.textContent=out.join("\n");
+}
+ 
+function syncSeg(){
+  $$('#segOps button').forEach(b=>b.classList.toggle('on',S.ops.has(b.dataset.op)));
+  $$('#segR button').forEach(b=>b.classList.toggle('on',S.ranges.has(b.dataset.r)));
+  $$('#segS button').forEach(b=>b.classList.toggle('on',S.shapes.has(b.dataset.s)));
+  $$('#segVol button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.vol));
+  $$('#segLang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
+  $('#inCopies').value=S.copies;
+  $('#inSeed').value=S.seed;
+  $('#chkAns').checked=S.ans==="page";
+  $('#chkHdr').checked=S.hdr;
+  $('#chkRule').checked=S.rule;
+  const noDec=!hasDec(),eff=activeDp();
+  [1,2].forEach(function(b,i){
+    const cb=$('#dp'+(i+1));
+    cb.checked=!!(eff&b);
+    cb.disabled=noDec||!!(S.dpOff&b);
+    $('#lblDp'+(i+1)).classList.toggle('off',noDec||!!(S.dpOff&b));
+  });
+  const hint=$('#dpHint');
+  if(noDec){
+    hint.hidden=false;
+    hint.textContent=L("勾选「小数」后可选","Enable Decimals to use these");
+  }else{
+    const offs=[1,2].filter(b=>S.dpOff&b).map(dpName);
+    hint.hidden=!offs.length;
+    hint.textContent=offs.length
+      ?L("版面放不下，已停用 "+offs.join("、"),"Too wide for this layout — "+offs.join(", ")+" disabled")
+      :"";
+  }
+  document.documentElement.lang=S.lang;
+}
+function applyLang(){
+  $$('[data-zh]').forEach(function(el){
+    const v=S.lang==="en"?el.dataset.en:el.dataset.zh;
+    if(v!=null)el.innerHTML=v;
+  });
+  document.documentElement.lang=S.lang;
+  document.title=L("数秤平平 · 天平两端相等 · 加减乘除与小数",
+    "Number Balance · Balance both sides · + − × ÷ with decimals");
+}
+function opTag(){
+  const a=S.ops.has("add"),s=S.ops.has("sub"),m=S.ops.has("mul"),d=S.ops.has("div");
+  if(a&&s&&m&&d)return L("加减乘除","all four operations");
+  if(a&&s)return L("加减","add & subtract");
+  if(m&&d)return L("乘除","times & divide");
+  return L((a?"加":"")+(s?"减":"")+(m?"乘":"")+(d?"除":""),
+    [a?"add":"",s?"subtract":"",m?"multiply":"",d?"divide":""].filter(Boolean).join(" & "));
+}
+
+
+
+function pdfName(){
+  if(S.bad==="pdfname")return L("数秤平平","Number Balance");
+  const cnt=S.vol==="two"?S.copies+(S.copies%2):S.copies;
+  const parts=[L("数秤平平","Number Balance"),
+    opTag()+(hasDec()?L("·小数","·decimals"):""),
+    String(S.seed)];   
+  if(cnt>1)parts.push(L("起"+cnt+"份",cnt+" sets"));
+  return parts.join("_").replace(/[\/:*?"<>|]/g,"");
+}
+let TITLE_PRINT="";
+addEventListener("beforeprint",function(){TITLE_PRINT=document.title;document.title=pdfName();});
+addEventListener("afterprint",function(){if(TITLE_PRINT){document.title=TITLE_PRINT;TITLE_PRINT="";}});
+function applyPageStyle(){
+  let el=$('#pagestyle');
+  if(!el){
+    el=document.createElement('style');
+    el.id='pagestyle';
+    document.head.appendChild(el);
+  }
+  el.textContent=S.vol==="two"
+    ?'@page{size:A4 landscape;margin:12mm}'
+    :'@page{size:A4 portrait;margin:16.5mm 13mm 13.5mm}';
+}
+function bind(){
+  $$('#segOps button').forEach(function(b){
+    b.onclick=function(){
+      const k=b.dataset.op;
+      if(S.ops.has(k)&&S.ops.size===1)return;
+      if(S.ops.has(k))S.ops.delete(k);else S.ops.add(k);
+      S.dpOff=0;syncSeg();render();
+    };
+  });
+  $$('#segR button').forEach(function(b){
+    b.onclick=function(){
+      const k=b.dataset.r;
+      if(S.ranges.has(k)&&S.ranges.size===1)return;
+      if(S.ranges.has(k))S.ranges.delete(k);else S.ranges.add(k);
+      S.dpOff=0;syncSeg();render();
+    };
+  });
+  $$('#segS button').forEach(function(b){
+    b.onclick=function(){
+      const k=b.dataset.s;
+      if(S.shapes.has(k)&&S.shapes.size===1)return;
+      if(S.shapes.has(k))S.shapes.delete(k);else S.shapes.add(k);
+      S.dpOff=0;syncSeg();render();
+    };
+  });
+  $$('#segVol button').forEach(function(b){
+    b.onclick=function(){
+      S.vol=b.dataset.v==="two"?"two":"one";
+      S.dpOff=0;syncSeg();applyPageStyle();render();
+    };
+  });
+  $$('#segLang button').forEach(function(b){
+    b.onclick=function(){
+      S.lang=b.dataset.l==="en"?"en":"zh";
+      applyLang();syncSeg();render();
+    };
+  });
+  $('#inCopies').onchange=function(){
+    S.copies=Math.max(1,Math.min(6,parseInt(this.value,10)||1));
+    this.value=S.copies;S.dpOff=0;syncSeg();render();
+  };
+  $('#inSeed').onchange=function(){
+    S.seed=((parseInt(this.value,10)||dateSeed())>>>0);
+    S.dpOff=0;syncSeg();render();
+  };
+  $('#chkAns').onchange=function(){S.ans=this.checked?"page":"no";render();};
+  $('#chkHdr').onchange=function(){S.hdr=this.checked;render();};
+  $('#chkRule').onchange=function(){S.rule=this.checked;render();};
+  [1,2].forEach(function(b,i){
+    $('#dp'+(i+1)).onchange=function(){
+      if(!this.checked&&!(S.dpWant&~b)){this.checked=true;return;}
+      if(this.checked)S.dpWant|=b;else S.dpWant&=~b;
+      S.dpOff=0;
+      syncSeg();render();
+    };
+  });
+  $('#btnSeed').onclick=function(){S.seed=(S.seed+104729)>>>0;S.dpOff=0;syncSeg();render();};
+  $('#btnPrint').onclick=function(){window.print();};
+}
+function boot(){
+  applyLang();
+  applyPageStyle();
+  syncSeg();
+  bind();
+  render();
+  if(QP.get("probe")==="1")probeout.classList.add("show");
+  if(QP.get("measure")==="1"){
+    const tb=document.querySelector('.toolbar');
+    const rr=[].slice.call(tb.querySelectorAll('.urow')).map(el=>Math.round(el.getBoundingClientRect().height*10)/10);
+    probeout.classList.add("show");
+    probeout.textContent='MMTOOL w='+window.innerWidth+' h='+Math.round(tb.getBoundingClientRect().height*10)/10
+      +' rows='+rr.join(',')
+      +' stat='+Math.round(document.getElementById('stat').getBoundingClientRect().height*10)/10
+      +' fsets='+[].slice.call(tb.querySelectorAll('.fset')).map(el=>{const b=el.getBoundingClientRect();return Math.round(b.width)+'x'+Math.round(b.height);}).join('|')
+      +' act='+Math.round(tb.querySelector('.act').getBoundingClientRect().height*10)/10
+      +' right='+Math.round((tb.querySelector('.urow').getBoundingClientRect().right
+        -tb.querySelector('.act').getBoundingClientRect().right)*10)/10
+      +' ov='+(tb.querySelector('.urow').scrollWidth-tb.querySelector('.urow').clientWidth);
+  }
+}
+boot();
+ 
+</script>
+</body>
+</html>
