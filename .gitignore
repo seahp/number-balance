@@ -7,6 +7,8 @@ out/
 # 这张图是无头浏览器对真实页面的整屏截图（不是设计稿），
 # 改了版面或配色要重截一张再提交。
 !assets/preview.png
+# 项目头像（512×512），README 里也引了它；同样不能被 *.png 挡掉。
+!assets/avatar.png
 
 # 系统与编辑器
 .DS_Store
